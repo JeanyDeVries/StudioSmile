@@ -1,0 +1,1045 @@
+{
+  "sg/navigation": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "logoId": {
+      "type": "number"
+    },
+    "logoUrl": {
+      "type": "string"
+    },
+    "navItems": {
+      "type": "array",
+      "default": [
+        {
+          "label": "Over ons",
+          "url": "#over",
+          "newTab": false
+        },
+        {
+          "label": "Portfolio",
+          "url": "#portfolio",
+          "newTab": false
+        },
+        {
+          "label": "Blog",
+          "url": "#blog",
+          "newTab": false
+        },
+        {
+          "label": "Contact",
+          "url": "#contact",
+          "newTab": false
+        }
+      ]
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Plan afspraak"
+    },
+    "ctaIsBooking": {
+      "type": "boolean",
+      "default": true
+    },
+    "ctaUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "sg/opening": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "transparent"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Kleine handjes, <br />gekke snoetjes <span class=\"script italic\">&amp; echte</span> <br />lach."
+    },
+    "subtext": {
+      "type": "string",
+      "default": "Geen stijve houdingen, geen ‘moeten’. Wel ruimte voor rommel, gekkigheid en die ene echte glimlach."
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Plan je shoot →"
+    },
+    "imageId": {
+      "type": "number"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "focalPoint": {
+      "type": "object",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "focalPointMobile": {
+      "type": "object"
+    }
+  },
+  "sg/about": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Merel <span class=\"script\" style=\"color: var(--terracotta); font-size: 0.8em;\">&amp;</span> Jaimy"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Het verhaal"
+    },
+    "content": {
+      "type": "string",
+      "default": "<p class=\"body-lg\" style=\"margin-top: 0\">We zijn vriendinnen, en inmiddels ook schoonzussen. Fotograferen is wat ons samen het meest blij maakt.</p><p class=\"body\">Het liefst fotograferen we jonge gezinnen. De eerste weken, als alles nog nieuw is. De peuterjaren, als niemand stil kan zitten. Broertjes en zusjes die naar elkaar kijken als ze denken dat niemand het ziet.</p><p class=\"body\">Kinderen worden zó snel groot. Daarom leggen we het nu vast, zodat je later kunt terugkijken naar die kleine handjes, gekke snoetjes en die echte lach.</p>"
+    },
+    "signature": {
+      "type": "string",
+      "default": "Merel & Jaimy"
+    },
+    "imageId": {
+      "type": "number"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "signatureFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "signatureFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "signatureColor": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "sg/portfolio": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Recent <span class=\"italic\" style=\"font-weight: 300;\">werk</span>"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Portfolio · 2025–2026"
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Bekijk het hele portfolio"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "numberOfImages": {
+      "type": "number",
+      "default": 8
+    },
+    "images": {
+      "type": "array",
+      "default": []
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "quote": {
+      "type": "string",
+      "default": "een glimlach zegt alles"
+    },
+    "quoteFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "quoteFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "quoteColor": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "sg/portfolio-full": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Ons <span class=\"italic\" style=\"font-weight:300;\">portfolio</span>"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Alle shoots · 2024–2026"
+    },
+    "sectionNum": {
+      "type": "string",
+      "default": "N°03"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Ook zulke foto’s van jullie gezin?"
+    },
+    "shoots": {
+      "type": "array",
+      "default": []
+    },
+    "allPageMax": {
+      "type": "number",
+      "default": 4
+    },
+    "moreText": {
+      "type": "string",
+      "default": "Kijk meer"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "allLabel": {
+      "type": "string",
+      "default": "Alles"
+    }
+  },
+  "sg/portfolio-stack": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Een kijkje in onze shoots"
+    },
+    "intro": {
+      "type": "string",
+      "default": "Elke sessie krijgt haar eigen verhaal. Hieronder een paar foto’s uit elke serie — kies een sessie om ze te bekijken."
+    },
+    "shoots": {
+      "type": "array",
+      "default": []
+    },
+    "maxPreview": {
+      "type": "number",
+      "default": 3
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "sg/testimonials": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#CDD4B2"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Wat ouders zeggen"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Reviews"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "sg/client-reviews": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#CDD4B2"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "sectionNum": {
+      "type": "string",
+      "default": ""
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Reviews"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Wat ouders zeggen"
+    },
+    "reviews": {
+      "type": "array",
+      "default": [
+        {
+          "quote": "Wat een geweldige ervaring! Jullie hebben precies de sfeer gevangen die we zochten.",
+          "name": "Lisa & Tom",
+          "tag": "Newborn shoot",
+          "stars": 5
+        },
+        {
+          "quote": "Zo ontspannen, zo lief voor de kinderen. De foto's zijn prachtig geworden.",
+          "name": "Emma de Vries",
+          "tag": "Gezinsshoot",
+          "stars": 5
+        },
+        {
+          "quote": "Al onze twijfels verdwenen zodra we binnenkwamen. Aanrader voor iedereen!",
+          "name": "Sanne & Pieter",
+          "tag": "Baby shoot",
+          "stars": 5
+        }
+      ]
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "sg/blog-preview": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "sectionNum": {
+      "type": "string",
+      "default": ""
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Blog"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Uit ons <span class=\"script\" style=\"color: var(--terracotta); font-size: 0.9em;\">dagboek</span>"
+    },
+    "blogUrl": {
+      "type": "string",
+      "default": "/blog-overview/"
+    },
+    "blogLinkLabel": {
+      "type": "string",
+      "default": "Naar het blog"
+    },
+    "source": {
+      "type": "string",
+      "default": "folder"
+    },
+    "folderSlug": {
+      "type": "string",
+      "default": ""
+    },
+    "numberOfPosts": {
+      "type": "number",
+      "default": 3
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "readMoreText": {
+      "type": "string",
+      "default": "Lees meer →"
+    }
+  },
+  "sg/faq": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Veelgestelde <span class=\"italic\">vragen</span>"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Goed om te weten"
+    },
+    "faqs": {
+      "type": "array",
+      "default": [
+        {
+          "q": "Hoe lang duurt een fotoshoot?",
+          "a": "Meestal tussen de 60 en 90 minuten. We nemen de tijd, zodat niemand zich gehaast voelt."
+        }
+      ]
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "sg/instagram": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Volg ons"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Verbinden &amp; ontdekken"
+    },
+    "socials": {
+      "type": "array",
+      "default": [
+        {
+          "platform": "instagram",
+          "handleText": "@studio.glimlach",
+          "handleUrl": "https://www.instagram.com/studio.glimlach",
+          "followerCount": "",
+          "ctaText": "Volgen op Instagram",
+          "imageCount": 4,
+          "images": []
+        },
+        {
+          "platform": "tiktok",
+          "handleText": "@studioglimlach",
+          "handleUrl": "https://www.tiktok.com/@studioglimlach",
+          "followerCount": "",
+          "ctaText": "Bekijk op TikTok",
+          "imageCount": 4,
+          "images": []
+        }
+      ]
+    },
+    "handleText": {
+      "type": "string",
+      "default": ""
+    },
+    "handleUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "images": {
+      "type": "array",
+      "default": []
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "followersLabel": {
+      "type": "string",
+      "default": "Volgers"
+    }
+  },
+  "sg/catching-finisher": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Jouw shoot"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Zin in een <span class=\"cf-script\">shoot</span>?"
+    },
+    "subtext": {
+      "type": "string",
+      "default": "Stuur ons je voorkeursdata, dan bellen we even om alles door te spreken."
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Plan je shoot"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "sg/cta": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#E1C5B0"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Afspraak maken"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Zin in een <br /><span class=\"cta-script\">shoot</span>?"
+    },
+    "subtext": {
+      "type": "string",
+      "default": "Plan een vrijblijvend kennismakingsgesprek, of boek direct een shoot. We kijken er naar uit."
+    },
+    "primaryButtonText": {
+      "type": "string",
+      "default": "Plan je shoot"
+    },
+    "secondaryButtonText": {
+      "type": "string",
+      "default": "Stuur een mailtje"
+    },
+    "secondaryButtonUrl": {
+      "type": "string",
+      "default": "mailto:hallo@studioglimlach.nl"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "sg/appointment": {
+    "successMessage": {
+      "type": "string",
+      "default": "Je hoort binnen 24 uur van ons met een bevestiging."
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "sg/prices": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Onze <span class=\"italic\">tarieven</span>"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Wat het kost"
+    },
+    "sectionNum": {
+      "type": "string",
+      "default": "N°04"
+    },
+    "note": {
+      "type": "string",
+      "default": "Bij elke shoot krijg je een online galerij, en je kunt de foto’s twee weken downloaden. Woon je verder dan 15 km weg? Dan spreken we vooraf reiskosten af."
+    },
+    "packages": {
+      "type": "array",
+      "default": [
+        {
+          "name": "Newborn shoot",
+          "sub": "0 – 2 weken",
+          "price": "€ 295",
+          "includes": "Thuis of in studio · 1,5 uur · 15+ bewerkte foto's",
+          "url": "/newborn-shoot"
+        },
+        {
+          "name": "Baby & sitter",
+          "sub": "3 – 12 maanden",
+          "price": "€ 245",
+          "includes": "Studio · 1 uur · 12+ bewerkte foto's",
+          "url": "/baby-sitter"
+        },
+        {
+          "name": "Gezinsshoot",
+          "sub": "Alle leeftijden",
+          "price": "€ 275",
+          "includes": "Buiten of thuis · 1,5 uur · 15+ bewerkte foto's",
+          "url": "/gezinsshoot"
+        },
+        {
+          "name": "Mini shoot",
+          "sub": "Snel & intiem",
+          "price": "€ 149",
+          "includes": "Studio · 30 min · 6 bewerkte foto's",
+          "url": "/mini-shoot"
+        }
+      ]
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "moreInfoText": {
+      "type": "string",
+      "default": "Meer info →"
+    },
+    "bookText": {
+      "type": "string",
+      "default": "Plan deze shoot →"
+    }
+  },
+  "sg/package-detail": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "packageName": {
+      "type": "string",
+      "default": "Newborn shoot"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "0 – 2 weken"
+    },
+    "price": {
+      "type": "string",
+      "default": "€ 295"
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "includes": {
+      "type": "string",
+      "default": ""
+    },
+    "imageId": {
+      "type": "number"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": "Plan deze shoot"
+    },
+    "backText": {
+      "type": "string",
+      "default": "← Terug naar pakketten"
+    },
+    "pullLabel": {
+      "type": "string",
+      "default": "wat zit erin"
+    },
+    "bottomLinkText": {
+      "type": "string",
+      "default": "← Alle pakketten"
+    },
+    "priceLabel": {
+      "type": "string",
+      "default": "Pakketprijs"
+    },
+    "asideNote": {
+      "type": "string",
+      "default": "Inclusief online galerij en twee weken recht op downloaden."
+    },
+    "asideFeatures": {
+      "type": "array",
+      "default": [
+        "Professionele bewerking",
+        "Online galerij",
+        "Antwoord binnen 24u"
+      ]
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "sg/blog-archive": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "eyebrow": {
+      "type": "string",
+      "default": "Ons dagboek"
+    },
+    "heading": {
+      "type": "string",
+      "default": "Verhalen uit <br /><span class=\"script\" style=\"color: var(--terracotta);\">de studio</span>"
+    },
+    "subtext": {
+      "type": "string",
+      "default": "Verhalen van onze shoots, en wat we verder zoal meemaken."
+    },
+    "categories": {
+      "type": "array",
+      "default": []
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "allLabel": {
+      "type": "string",
+      "default": "Alles"
+    },
+    "source": {
+      "type": "string",
+      "default": "auto"
+    },
+    "folderSlug": {
+      "type": "string",
+      "default": "blogposts"
+    }
+  },
+  "sg/footer": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#1a1612"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#e8e0d5"
+    },
+    "studioName": {
+      "type": "string",
+      "default": "Studio"
+    },
+    "scriptName": {
+      "type": "string",
+      "default": "Glimlach"
+    },
+    "tagline": {
+      "type": "string",
+      "default": "Fotografie voor jonge gezinnen, pasgeboren baby's en koppels. Almere en omgeving."
+    },
+    "email": {
+      "type": "string",
+      "default": "hallo@studioglimlach.nl"
+    },
+    "phone": {
+      "type": "string",
+      "default": "+31 6 12 34 56 78"
+    },
+    "street": {
+      "type": "string",
+      "default": ""
+    },
+    "zip": {
+      "type": "string",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "default": "Almere"
+    },
+    "country": {
+      "type": "string",
+      "default": "NL"
+    },
+    "kvk": {
+      "type": "string",
+      "default": "KvK 89234123"
+    },
+    "copyTagline": {
+      "type": "string",
+      "default": "Studio in Almere"
+    },
+    "menuLabel": {
+      "type": "string",
+      "default": "Menu"
+    },
+    "contactLabel": {
+      "type": "string",
+      "default": "Contact"
+    },
+    "locationLabel": {
+      "type": "string",
+      "default": "Locatie"
+    },
+    "socialsLabel": {
+      "type": "string",
+      "default": "Volg ons"
+    },
+    "navItems": {
+      "type": "array",
+      "default": [
+        {
+          "label": "Home",
+          "url": "/",
+          "newTab": false
+        },
+        {
+          "label": "Over ons",
+          "url": "/#over",
+          "newTab": false
+        },
+        {
+          "label": "Portfolio",
+          "url": "/portfolio/",
+          "newTab": false
+        },
+        {
+          "label": "Blog",
+          "url": "/blog-overview/",
+          "newTab": false
+        },
+        {
+          "label": "Contact",
+          "url": "mailto:hallo@studioglimlach.nl",
+          "newTab": false
+        }
+      ]
+    },
+    "socials": {
+      "type": "array",
+      "default": [
+        {
+          "platform": "instagram",
+          "label": "Instagram",
+          "handle": "@studio.glimlach",
+          "url": "https://www.instagram.com/studio.glimlach"
+        },
+        {
+          "platform": "tiktok",
+          "label": "TikTok",
+          "handle": "@studioglimlach",
+          "url": "https://www.tiktok.com/@studioglimlach"
+        }
+      ]
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "sg/blog-post": {
+    "backgroundColor": {
+      "type": "string",
+      "default": "#F2E9DE"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#000000"
+    },
+    "backUrl": {
+      "type": "string",
+      "default": "/blog-overview/"
+    },
+    "backLabel": {
+      "type": "string",
+      "default": "← Terug naar blog"
+    },
+    "category": {
+      "type": "string",
+      "default": "Verhalen"
+    },
+    "date": {
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "type": "string",
+      "default": "De titel van dit verhaal"
+    },
+    "excerpt": {
+      "type": "string",
+      "default": "Een korte inleiding die de lezer uitnodigt verder te lezen."
+    },
+    "featureImageId": {
+      "type": "number"
+    },
+    "featureImageUrl": {
+      "type": "string"
+    },
+    "contentBlocks": {
+      "type": "array",
+      "default": [
+        {
+          "type": "paragraph",
+          "text": "Schrijf hier de eerste alinea van je verhaal."
+        },
+        {
+          "type": "quote",
+          "text": "Een mooie zin die blijft hangen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Vervolg van het verhaal na de quote."
+        }
+      ]
+    },
+    "galleryImages": {
+      "type": "array",
+      "default": []
+    },
+    "relatedFolderSlug": {
+      "type": "string",
+      "default": ""
+    },
+    "relatedEyebrow": {
+      "type": "string",
+      "default": "Meer lezen"
+    },
+    "relatedHeading": {
+      "type": "string",
+      "default": "Verder <span class=\"script\" style=\"color: var(--terracotta);\">lezen</span>"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "quoteFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "quoteFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "quoteColor": {
+      "type": "string",
+      "default": ""
+    },
+    "relatedReadText": {
+      "type": "string",
+      "default": "Lees artikel →"
+    }
+  }
+}

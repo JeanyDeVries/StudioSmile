@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "./app.css";
+
+/* Spacing for the theme's form controls inside block forms (they opt into
+   WordPress' new margin-less controls — see withNextDefaults in editor.js). */
+.sg-control {
+  margin-bottom: 8px;
+}

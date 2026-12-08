@@ -1,0 +1,104 @@
+{
+  "editor.deps.json": {
+    "file": "assets/editor.deps-oUiFpqQx.json",
+    "src": "editor.deps.json"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-BtdBugsa.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/cormorant-garamond-latin-ext-a89ed22c-PWzi_-0y.woff2",
+      "assets/cormorant-garamond-latin-25e30982-C-nL33vl.woff2",
+      "assets/cormorant-garamond-latin-ext-90768204-ltf1AbuM.woff2",
+      "assets/cormorant-garamond-latin-2fed1d1b-CUoBjw-S.woff2",
+      "assets/inter-latin-ext-39529051-DO1Apj_S.woff2",
+      "assets/inter-latin-56724408-Dx4kXJAl.woff2",
+      "assets/jetbrains-mono-latin-ext-35a329ec-Bc8Ftmh3.woff2",
+      "assets/jetbrains-mono-latin-8d6c37cb-V6pRDFza.woff2",
+      "assets/petit-formal-script-latin-ext-d966a3b1-_wbkGvqD.woff2",
+      "assets/petit-formal-script-latin-d18a7e9c-C9t40IAv.woff2"
+    ]
+  },
+  "resources/css/editor.css": {
+    "file": "assets/editor-B_TCdT8q.css",
+    "name": "editor",
+    "names": [
+      "editor.css"
+    ],
+    "src": "resources/css/editor.css",
+    "isEntry": true,
+    "assets": [
+      "assets/cormorant-garamond-latin-ext-a89ed22c-PWzi_-0y.woff2",
+      "assets/cormorant-garamond-latin-25e30982-C-nL33vl.woff2",
+      "assets/cormorant-garamond-latin-ext-90768204-ltf1AbuM.woff2",
+      "assets/cormorant-garamond-latin-2fed1d1b-CUoBjw-S.woff2",
+      "assets/inter-latin-ext-39529051-DO1Apj_S.woff2",
+      "assets/inter-latin-56724408-Dx4kXJAl.woff2",
+      "assets/jetbrains-mono-latin-ext-35a329ec-Bc8Ftmh3.woff2",
+      "assets/jetbrains-mono-latin-8d6c37cb-V6pRDFza.woff2",
+      "assets/petit-formal-script-latin-ext-d966a3b1-_wbkGvqD.woff2",
+      "assets/petit-formal-script-latin-d18a7e9c-C9t40IAv.woff2"
+    ]
+  },
+  "resources/fonts/cormorant-garamond-latin-25e30982.woff2": {
+    "file": "assets/cormorant-garamond-latin-25e30982-C-nL33vl.woff2",
+    "src": "resources/fonts/cormorant-garamond-latin-25e30982.woff2"
+  },
+  "resources/fonts/cormorant-garamond-latin-2fed1d1b.woff2": {
+    "file": "assets/cormorant-garamond-latin-2fed1d1b-CUoBjw-S.woff2",
+    "src": "resources/fonts/cormorant-garamond-latin-2fed1d1b.woff2"
+  },
+  "resources/fonts/cormorant-garamond-latin-ext-90768204.woff2": {
+    "file": "assets/cormorant-garamond-latin-ext-90768204-ltf1AbuM.woff2",
+    "src": "resources/fonts/cormorant-garamond-latin-ext-90768204.woff2"
+  },
+  "resources/fonts/cormorant-garamond-latin-ext-a89ed22c.woff2": {
+    "file": "assets/cormorant-garamond-latin-ext-a89ed22c-PWzi_-0y.woff2",
+    "src": "resources/fonts/cormorant-garamond-latin-ext-a89ed22c.woff2"
+  },
+  "resources/fonts/inter-latin-56724408.woff2": {
+    "file": "assets/inter-latin-56724408-Dx4kXJAl.woff2",
+    "src": "resources/fonts/inter-latin-56724408.woff2"
+  },
+  "resources/fonts/inter-latin-ext-39529051.woff2": {
+    "file": "assets/inter-latin-ext-39529051-DO1Apj_S.woff2",
+    "src": "resources/fonts/inter-latin-ext-39529051.woff2"
+  },
+  "resources/fonts/jetbrains-mono-latin-8d6c37cb.woff2": {
+    "file": "assets/jetbrains-mono-latin-8d6c37cb-V6pRDFza.woff2",
+    "src": "resources/fonts/jetbrains-mono-latin-8d6c37cb.woff2"
+  },
+  "resources/fonts/jetbrains-mono-latin-ext-35a329ec.woff2": {
+    "file": "assets/jetbrains-mono-latin-ext-35a329ec-Bc8Ftmh3.woff2",
+    "src": "resources/fonts/jetbrains-mono-latin-ext-35a329ec.woff2"
+  },
+  "resources/fonts/petit-formal-script-latin-d18a7e9c.woff2": {
+    "file": "assets/petit-formal-script-latin-d18a7e9c-C9t40IAv.woff2",
+    "src": "resources/fonts/petit-formal-script-latin-d18a7e9c.woff2"
+  },
+  "resources/fonts/petit-formal-script-latin-ext-d966a3b1.woff2": {
+    "file": "assets/petit-formal-script-latin-ext-d966a3b1-_wbkGvqD.woff2",
+    "src": "resources/fonts/petit-formal-script-latin-ext-d966a3b1.woff2"
+  },
+  "resources/images/logo.webp": {
+    "file": "assets/logo-DLPnQuDa.webp",
+    "src": "resources/images/logo.webp"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BhjxvGjo.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/editor.js": {
+    "file": "assets/editor-B8tCnyon.js",
+    "name": "editor",
+    "src": "resources/js/editor.js",
+    "isEntry": true
+  }
+}

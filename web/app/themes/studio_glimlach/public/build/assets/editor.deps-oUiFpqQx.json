@@ -1,0 +1,10 @@
+[
+  "wp-dom-ready",
+  "wp-plugins",
+  "wp-editor",
+  "wp-data",
+  "wp-blocks",
+  "wp-element",
+  "wp-block-editor",
+  "wp-components"
+]

@@ -1,0 +1,142 @@
+0000.000 (0) Opened log file at time: Mon, 12 Oct 2026 18:34:31 +0000 on http://studio-glimlach.test/wp
+0000.003 (0) UpdraftPlus WordPress backup plugin (https://updraftplus.com): 1.26.8 WP: 6.9.4 PHP: 8.4.25 (fpm-fcgi, Darwin MacBook-Pro-van-Roan.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:05:48 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6041 arm64) MySQL: 8.0.46 (max packet size=67108864) WPLANG: nl_NL Server: nginx/1.25.4 safe_mode: 0 max_execution_time: 900 memory_limit: 256M (used: 4.1M | 6M) multisite: N openssl: OpenSSL 3.6.4 25 Aug 2026 mcrypt: N LANG:  WP Proxy: disabled ZipArchive::addFile: Y
+0000.005 (0) Free space on disk containing Updraft's temporary directory: 22574.9 MB
+0000.011 (0) Tasks: Backup files: 0 (schedule: unset) Backup DB: 1 (schedule: unset)
+0000.015 (0) Semaphore (d, wp_options) being initialised
+0000.023 (0) Requesting semaphore lock (d) (apparently not via scheduler)
+0000.029 (0) Set semaphore last lock (d) time to 2026-10-12 18:34:31
+0000.032 (0) Semaphore lock (d) complete
+0000.039 (0) Backup run: resumption=0, nonce=8419add9fd91, file_nonce=8419add9fd91 begun at=1791830071 (0s ago), job type=backup
+0000.042 (0) Scheduling a resumption (1) after 300 seconds (1791830371) in case this run gets aborted
+0000.074 (0) This backup run is not intended for files - skipping
+0000.076 (0) Beginning creation of database dump (WordPress DB)
+0000.079 (0) SQL compatibility mode is: NO_ZERO_IN_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+0000.098 (0) Table wp_options: Total expected rows (via COUNT): 181
+0000.100 (0) Table is relatively small; fetch_rows will thus be: 250 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.107 (0) Table wp_options: Rows added in this batch (next record: 405): 177 (uncompressed bytes in this segment=91540) in 0.01 seconds
+0000.118 (0) Table wp_options: finishing file(s) (2, 17.8 KB)
+0000.125 (0) Table wp_users: Total expected rows (via COUNT): 3
+0000.127 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.131 (0) Table wp_users: Rows added in this batch (next record: 3): 3 (uncompressed bytes in this segment=1984) in 0.01 seconds
+0000.138 (0) Table wp_users: finishing file(s) (2, 0.8 KB)
+0000.148 (0) Table wp_usermeta: Total expected rows (via COUNT): 53
+0000.150 (0) Table is relatively small; fetch_rows will thus be: 100 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.154 (0) Table wp_usermeta: Rows added in this batch (next record: 53): 53 (uncompressed bytes in this segment=4128) in 0.01 seconds
+0000.163 (0) Table wp_usermeta: finishing file(s) (2, 1.7 KB)
+0000.171 (0) Table wp_actionscheduler_actions: Total expected rows (via COUNT): 5
+0000.172 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.176 (0) Table wp_actionscheduler_actions: Rows added in this batch (next record: 111): 5 (uncompressed bytes in this segment=4166) in 0.01 seconds
+0000.182 (0) Table wp_actionscheduler_actions: finishing file(s) (2, 1 KB)
+0000.187 (0) Table wp_actionscheduler_claims: Total expected rows (via COUNT): 0
+0000.190 (0) Table wp_actionscheduler_claims: Rows added in this batch (next record: -1): 0 (uncompressed bytes in this segment=619) in 0.00 seconds
+0000.194 (0) Table wp_actionscheduler_claims: finishing file(s) (2, 0.4 KB)
+0000.199 (0) Table wp_actionscheduler_groups: Total expected rows (via COUNT): 3
+0000.200 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.203 (0) Table wp_actionscheduler_groups: Rows added in this batch (next record: 3): 3 (uncompressed bytes in this segment=732) in 0.01 seconds
+0000.207 (0) Table wp_actionscheduler_groups: finishing file(s) (2, 0.4 KB)
+0000.211 (0) Table wp_actionscheduler_logs: Total expected rows (via COUNT): 9
+0000.212 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.214 (0) Table wp_actionscheduler_logs: Rows added in this batch (next record: 9): 9 (uncompressed bytes in this segment=1564) in 0.00 seconds
+0000.218 (0) Table wp_actionscheduler_logs: finishing file(s) (2, 0.6 KB)
+0000.224 (0) Table wp_commentmeta: Total expected rows (via COUNT): 0
+0000.226 (0) Table wp_commentmeta: Rows added in this batch (next record: -1): 0 (uncompressed bytes in this segment=721) in 0.01 seconds
+0000.231 (0) Table wp_commentmeta: finishing file(s) (2, 0.4 KB)
+0000.236 (0) Table wp_comments: Total expected rows (via COUNT): 1
+0000.237 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.240 (0) Table wp_comments: Rows added in this batch (next record: 1): 1 (uncompressed bytes in this segment=2303) in 0.01 seconds
+0000.246 (0) Table wp_comments: finishing file(s) (2, 0.8 KB)
+0000.251 (0) Table wp_links: Total expected rows (via COUNT): 0
+0000.254 (0) Table wp_links: Rows added in this batch (next record: -1): 0 (uncompressed bytes in this segment=1496) in 0.00 seconds
+0000.260 (0) Table wp_links: finishing file(s) (2, 0.5 KB)
+0000.265 (0) Table wp_postmeta: Total expected rows (via COUNT): 92
+0000.267 (0) Table is relatively small; fetch_rows will thus be: 100 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.271 (0) Table wp_postmeta: Rows added in this batch (next record: 123): 92 (uncompressed bytes in this segment=51525) in 0.01 seconds
+0000.276 (0) Table wp_postmeta: finishing file(s) (2, 5.1 KB)
+0000.282 (0) Table wp_posts: Total expected rows (via COUNT): 89
+0000.284 (0) Table is relatively small; fetch_rows will thus be: 100 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.288 (0) Table wp_posts: Rows added in this batch (next record: 105): 89 (uncompressed bytes in this segment=85026) in 0.01 seconds
+0000.295 (0) Table wp_posts: finishing file(s) (2, 9.1 KB)
+0000.302 (0) Table wp_term_relationships: Total expected rows (approximate): 5
+0000.306 (0) Table wp_term_relationships: Rows added in this batch (next record: 100000): 5 (uncompressed bytes in this segment=742) in 0.00 seconds
+0000.325 (0) Table wp_term_relationships: finishing file(s) (2, 0.4 KB)
+0000.338 (0) Table wp_term_taxonomy: Total expected rows (via COUNT): 4
+0000.340 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.344 (0) Table wp_term_taxonomy: Rows added in this batch (next record: 4): 4 (uncompressed bytes in this segment=1053) in 0.01 seconds
+0000.351 (0) Table wp_term_taxonomy: finishing file(s) (2, 0.5 KB)
+0000.360 (0) Table wp_termmeta: Total expected rows (via COUNT): 0
+0000.364 (0) Table wp_termmeta: Rows added in this batch (next record: -1): 0 (uncompressed bytes in this segment=694) in 0.01 seconds
+0000.371 (0) Table wp_termmeta: finishing file(s) (2, 0.4 KB)
+0000.377 (0) Table wp_terms: Total expected rows (via COUNT): 4
+0000.378 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.382 (0) Table wp_terms: Rows added in this batch (next record: 4): 4 (uncompressed bytes in this segment=897) in 0.01 seconds
+0000.389 (0) Table wp_terms: finishing file(s) (2, 0.5 KB)
+0000.394 (0) Table wp_sg_appointments: Total expected rows (via COUNT): 1
+0000.395 (0) Table is relatively small; fetch_rows will thus be: 20 (allow_further_reductions=1, is_first_fetch=1, known_bigger_than_table=1)
+0000.398 (0) Table wp_sg_appointments: Rows added in this batch (next record: 2): 1 (uncompressed bytes in this segment=1606) in 0.01 seconds
+0000.405 (0) Table wp_sg_appointments: finishing file(s) (2, 0.6 KB)
+0000.412 (0) Table wp_wpmailsmtp_debug_events: Total expected rows (via COUNT): 0
+0000.416 (0) Table wp_wpmailsmtp_debug_events: Rows added in this batch (next record: -1): 0 (uncompressed bytes in this segment=700) in 0.01 seconds
+0000.424 (0) Table wp_wpmailsmtp_debug_events: finishing file(s) (2, 0.4 KB)
+0000.433 (0) Table wp_wpmailsmtp_tasks_meta: Total expected rows (via COUNT): 0
+0000.438 (0) Table wp_wpmailsmtp_tasks_meta: Rows added in this batch (next record: -1): 0 (uncompressed bytes in this segment=619) in 0.01 seconds
+0000.444 (0) Table wp_wpmailsmtp_tasks_meta: finishing file(s) (2, 0.4 KB)
+0000.449 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_options.table.tmpr406.gz (1/19/fopen): adding to final database dump
+0000.451 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_options.table.gz (2/19/fopen): adding to final database dump
+0000.456 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_users.table.tmpr4.gz (3/19/fopen): adding to final database dump
+0000.458 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_users.table.gz (4/19/fopen): adding to final database dump
+0000.460 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_usermeta.table.tmpr54.gz (5/19/fopen): adding to final database dump
+0000.461 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_usermeta.table.gz (6/19/fopen): adding to final database dump
+0000.463 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_actionscheduler_actions.table.tmpr112.gz (7/19/fopen): adding to final database dump
+0000.464 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_actionscheduler_actions.table.gz (8/19/fopen): adding to final database dump
+0000.466 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_actionscheduler_claims.table.tmpr0.gz (9/19/fopen): adding to final database dump
+0000.468 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_actionscheduler_claims.table.gz (10/19/fopen): adding to final database dump
+0000.469 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_actionscheduler_groups.table.tmpr4.gz (11/19/fopen): adding to final database dump
+0000.470 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_actionscheduler_groups.table.gz (12/19/fopen): adding to final database dump
+0000.471 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_actionscheduler_logs.table.tmpr10.gz (13/19/fopen): adding to final database dump
+0000.472 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_actionscheduler_logs.table.gz (14/19/fopen): adding to final database dump
+0000.474 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_commentmeta.table.tmpr0.gz (15/19/fopen): adding to final database dump
+0000.475 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_commentmeta.table.gz (16/19/fopen): adding to final database dump
+0000.477 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_comments.table.tmpr2.gz (17/19/fopen): adding to final database dump
+0000.478 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_comments.table.gz (18/19/fopen): adding to final database dump
+0000.479 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_links.table.tmpr0.gz (19/19/fopen): adding to final database dump
+0000.481 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_links.table.gz (20/19/fopen): adding to final database dump
+0000.482 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_postmeta.table.tmpr124.gz (21/19/fopen): adding to final database dump
+0000.483 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_postmeta.table.gz (22/19/fopen): adding to final database dump
+0000.484 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_posts.table.tmpr106.gz (23/19/fopen): adding to final database dump
+0000.486 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_posts.table.gz (24/19/fopen): adding to final database dump
+0000.487 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_term_relationships.table.tmpr100001.gz (25/19/fopen): adding to final database dump
+0000.488 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_term_relationships.table.gz (26/19/fopen): adding to final database dump
+0000.489 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_term_taxonomy.table.tmpr5.gz (27/19/fopen): adding to final database dump
+0000.490 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_term_taxonomy.table.gz (28/19/fopen): adding to final database dump
+0000.491 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_termmeta.table.tmpr0.gz (29/19/fopen): adding to final database dump
+0000.493 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_termmeta.table.gz (30/19/fopen): adding to final database dump
+0000.496 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_terms.table.tmpr5.gz (31/19/fopen): adding to final database dump
+0000.497 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_terms.table.gz (32/19/fopen): adding to final database dump
+0000.499 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_sg_appointments.table.tmpr3.gz (33/19/fopen): adding to final database dump
+0000.500 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_sg_appointments.table.gz (34/19/fopen): adding to final database dump
+0000.502 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_wpmailsmtp_debug_events.table.tmpr0.gz (35/19/fopen): adding to final database dump
+0000.503 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_wpmailsmtp_debug_events.table.gz (36/19/fopen): adding to final database dump
+0000.504 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_wpmailsmtp_tasks_meta.table.tmpr0.gz (37/19/fopen): adding to final database dump
+0000.506 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db-table-wp_wpmailsmtp_tasks_meta.table.gz (38/19/fopen): adding to final database dump
+0000.511 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db.gz: finished writing out complete database file (41.9 KB)
+0000.525 (0) Total database tables backed up: 19 (backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db.gz, size: 43073, sha1: 40e81bd02e27088f112c10581829d38e785e7969, sha256: 645af873a7009d05200fe35a55fb3227b2444272fdec9b9da3c7f3f0e0da9b7e)
+0000.534 (0) backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db.gz: db: This file has not yet been successfully uploaded: will queue
+0000.536 (0) Saving backup history. Total backup size: 42.1 KB
+0000.539 (0) Requesting upload of the files that have not yet been successfully uploaded (1)
+0000.543 (0) Cloud backup selection (1/1): none with instance (1/1) (last)
+0000.544 (0) No remote despatch: user chose no remote backup service
+0000.545 (0) Recording as successfully uploaded: backup_2026-10-12-1834_Studio_Glimlach_8419add9fd91-db.gz
+0000.550 (0) Retain: beginning examination of existing backup sets; user setting: retain_files=2, retain_db=2
+0000.552 (0) Number of backup sets in history: 1; groups (db): 1
+0000.553 (0) Examining (for databases) backup set with group_id=0, nonce=8419add9fd91, datestamp=1791830071 (Oct 12 2026 18:34:31)
+0000.557 (0) This backup set is the backup set just made, so will not be deleted.
+0000.558 (0) Number of backup sets in history: 1; groups (files): 1
+0000.559 (0) Examining (for files) backup set with nonce=8419add9fd91, datestamp=1791830071 (Oct 12 2026 18:34:31)
+0000.559 (0) This backup set remains non-empty (f=0/d=1); will retain in history
+0000.560 (0) Retain: saving new backup history (sets now: 1) and finishing retain operation
+0000.564 (0) Resume backup (8419add9fd91, 0): finish run
+0000.568 (0) Decremented the semaphore (d) by 1
+0000.570 (0) Semaphore (d) unlocked
+0000.571 (0) There were no errors in the uploads, so the 'resume' event (1) is being unscheduled
+0000.575 (0) No email will/can be sent - the user has not configured an email address.
+0000.577 (0) The backup succeeded and is now complete

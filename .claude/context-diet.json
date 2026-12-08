@@ -1,0 +1,30 @@
+{
+  "_note": "written by context-diet on 2026-10-12; edit freely, an existing file is never regenerated except by /diet init",
+  "mcp": [
+    "Neon",
+    "afpunter-live",
+    "freecad",
+    "home-assistant",
+    "plugin_stripe_stripe",
+    "claude_ai_Higgsfield",
+    "higgsfield",
+    "monitorzz"
+  ],
+  "skills": [
+    "apple-hig",
+    "ios-hig-design",
+    "mobile-app-ui-design",
+    "payload",
+    "stripe:*",
+    "kicad-happy:*",
+    "hyperframes:*",
+    "figma:figma-swiftui",
+    "anthropic-skills:docx",
+    "anthropic-skills:pptx",
+    "anthropic-skills:xlsx",
+    "anthropic-skills:pdf"
+  ],
+  "agents": [
+    "stripe:*"
+  ]
+}
