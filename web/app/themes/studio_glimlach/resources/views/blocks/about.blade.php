@@ -1,6 +1,6 @@
 @php
-  $bg = $attributes->backgroundColor ?? '#F2E9DE';
-  $fg = $attributes->textColor       ?? '#000000';
+  $bg = $attributes->backgroundColor ?? '#F7F4EB';
+  $fg = $attributes->textColor       ?? '#4A5844';
 @endphp
 <section id="over" class="section {{ $attributes->className ?? '' }}" style="background-color: {{ $bg }}; color: {{ $fg }};">
   <div class="shell">

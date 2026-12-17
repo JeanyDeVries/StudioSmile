@@ -1,6 +1,6 @@
 @php
-  $bg         = $attributes->backgroundColor ?? '#F2E9DE';
-  $fg         = $attributes->textColor       ?? '#000000';
+  $bg         = $attributes->backgroundColor ?? '#F7F4EB';
+  $fg         = $attributes->textColor       ?? '#4A5844';
   $eyebrow    = $attributes->eyebrow ?? 'Ons dagboek';
   $heading    = $attributes->heading ?? 'Verhalen uit <br /><span class="script" style="color: var(--terracotta);">de studio</span>';
   $subtext    = $attributes->subtext ?? 'Verhalen van onze shoots, en wat we verder zoal meemaken.';

@@ -6,7 +6,7 @@ defined('ABSPATH') || exit;
 
 $rows = [
     'Type shoot' => esc_html($appointment->shoot_type),
-    'Voorkeursdatums' => implode('<br>', array_map(static fn(string $date): string => esc_html(Mailer::formatDate($date)), $appointment->preferred_dates)),
+    'Voorkeur' => implode('<br>', array_map(static fn(string $date): string => esc_html(Mailer::formatDate($date)), $appointment->preferred_dates)),
 ];
 
 if (! empty($appointment->discount_code)) {

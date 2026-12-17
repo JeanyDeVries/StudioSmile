@@ -4,6 +4,8 @@ namespace App;
 
 add_action('init', function () {
     $blocks = [
+        'hero-carousel',
+        'intro',
         'navigation',
         'opening',
         'about',
@@ -61,6 +63,8 @@ add_filter('allowed_block_types_all', function ($allowed_blocks, $editor_context
     // sg/navigation and sg/footer are intentionally missing: both are
     // site-wide settings now (Weergave → Navigatiebalk / Footer).
     return [
+        'sg/hero-carousel',
+        'sg/intro',
         'sg/opening',
         'sg/about',
         'sg/portfolio',

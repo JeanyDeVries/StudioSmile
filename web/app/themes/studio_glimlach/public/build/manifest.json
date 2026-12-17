@@ -4,7 +4,7 @@
     "src": "editor.deps.json"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BtdBugsa.css",
+    "file": "assets/app-BgWlF3ct.css",
     "name": "app",
     "names": [
       "app.css"
@@ -21,11 +21,17 @@
       "assets/jetbrains-mono-latin-ext-35a329ec-Bc8Ftmh3.woff2",
       "assets/jetbrains-mono-latin-8d6c37cb-V6pRDFza.woff2",
       "assets/petit-formal-script-latin-ext-d966a3b1-_wbkGvqD.woff2",
-      "assets/petit-formal-script-latin-d18a7e9c-C9t40IAv.woff2"
+      "assets/petit-formal-script-latin-d18a7e9c-C9t40IAv.woff2",
+      "assets/great-vibes-normal-latin-ext-CsjMq8GN.woff2",
+      "assets/great-vibes-normal-latin-q5-78SH_.woff2",
+      "assets/montserrat-italic-latin-ext-C8utfXoj.woff2",
+      "assets/montserrat-italic-latin-jzfX-GOl.woff2",
+      "assets/montserrat-normal-latin-ext-BsZE-iaG.woff2",
+      "assets/montserrat-normal-latin-l_AIctKy.woff2"
     ]
   },
   "resources/css/editor.css": {
-    "file": "assets/editor-B_TCdT8q.css",
+    "file": "assets/editor-D_ArAfMP.css",
     "name": "editor",
     "names": [
       "editor.css"
@@ -42,7 +48,13 @@
       "assets/jetbrains-mono-latin-ext-35a329ec-Bc8Ftmh3.woff2",
       "assets/jetbrains-mono-latin-8d6c37cb-V6pRDFza.woff2",
       "assets/petit-formal-script-latin-ext-d966a3b1-_wbkGvqD.woff2",
-      "assets/petit-formal-script-latin-d18a7e9c-C9t40IAv.woff2"
+      "assets/petit-formal-script-latin-d18a7e9c-C9t40IAv.woff2",
+      "assets/great-vibes-normal-latin-ext-CsjMq8GN.woff2",
+      "assets/great-vibes-normal-latin-q5-78SH_.woff2",
+      "assets/montserrat-italic-latin-ext-C8utfXoj.woff2",
+      "assets/montserrat-italic-latin-jzfX-GOl.woff2",
+      "assets/montserrat-normal-latin-ext-BsZE-iaG.woff2",
+      "assets/montserrat-normal-latin-l_AIctKy.woff2"
     ]
   },
   "resources/fonts/cormorant-garamond-latin-25e30982.woff2": {
@@ -61,6 +73,14 @@
     "file": "assets/cormorant-garamond-latin-ext-a89ed22c-PWzi_-0y.woff2",
     "src": "resources/fonts/cormorant-garamond-latin-ext-a89ed22c.woff2"
   },
+  "resources/fonts/great-vibes-normal-latin-ext.woff2": {
+    "file": "assets/great-vibes-normal-latin-ext-CsjMq8GN.woff2",
+    "src": "resources/fonts/great-vibes-normal-latin-ext.woff2"
+  },
+  "resources/fonts/great-vibes-normal-latin.woff2": {
+    "file": "assets/great-vibes-normal-latin-q5-78SH_.woff2",
+    "src": "resources/fonts/great-vibes-normal-latin.woff2"
+  },
   "resources/fonts/inter-latin-56724408.woff2": {
     "file": "assets/inter-latin-56724408-Dx4kXJAl.woff2",
     "src": "resources/fonts/inter-latin-56724408.woff2"
@@ -77,6 +97,22 @@
     "file": "assets/jetbrains-mono-latin-ext-35a329ec-Bc8Ftmh3.woff2",
     "src": "resources/fonts/jetbrains-mono-latin-ext-35a329ec.woff2"
   },
+  "resources/fonts/montserrat-italic-latin-ext.woff2": {
+    "file": "assets/montserrat-italic-latin-ext-C8utfXoj.woff2",
+    "src": "resources/fonts/montserrat-italic-latin-ext.woff2"
+  },
+  "resources/fonts/montserrat-italic-latin.woff2": {
+    "file": "assets/montserrat-italic-latin-jzfX-GOl.woff2",
+    "src": "resources/fonts/montserrat-italic-latin.woff2"
+  },
+  "resources/fonts/montserrat-normal-latin-ext.woff2": {
+    "file": "assets/montserrat-normal-latin-ext-BsZE-iaG.woff2",
+    "src": "resources/fonts/montserrat-normal-latin-ext.woff2"
+  },
+  "resources/fonts/montserrat-normal-latin.woff2": {
+    "file": "assets/montserrat-normal-latin-l_AIctKy.woff2",
+    "src": "resources/fonts/montserrat-normal-latin.woff2"
+  },
   "resources/fonts/petit-formal-script-latin-d18a7e9c.woff2": {
     "file": "assets/petit-formal-script-latin-d18a7e9c-C9t40IAv.woff2",
     "src": "resources/fonts/petit-formal-script-latin-d18a7e9c.woff2"
@@ -85,18 +121,30 @@
     "file": "assets/petit-formal-script-latin-ext-d966a3b1-_wbkGvqD.woff2",
     "src": "resources/fonts/petit-formal-script-latin-ext-d966a3b1.woff2"
   },
+  "resources/images/leaf-shadow.svg": {
+    "file": "assets/leaf-shadow-Duc4RySr.svg",
+    "src": "resources/images/leaf-shadow.svg"
+  },
+  "resources/images/logo-smile-green.png": {
+    "file": "assets/logo-smile-green-DJYnvWOF.png",
+    "src": "resources/images/logo-smile-green.png"
+  },
+  "resources/images/logo-smile-white.png": {
+    "file": "assets/logo-smile-white-BES66KXC.png",
+    "src": "resources/images/logo-smile-white.png"
+  },
   "resources/images/logo.webp": {
     "file": "assets/logo-DLPnQuDa.webp",
     "src": "resources/images/logo.webp"
   },
   "resources/js/app.js": {
-    "file": "assets/app-BhjxvGjo.js",
+    "file": "assets/app-D5z07rAa.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
   },
   "resources/js/editor.js": {
-    "file": "assets/editor-B8tCnyon.js",
+    "file": "assets/editor-CKjF_bAy.js",
     "name": "editor",
     "src": "resources/js/editor.js",
     "isEntry": true

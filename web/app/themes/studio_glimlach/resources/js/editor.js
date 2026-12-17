@@ -110,13 +110,13 @@ const BlockEditorForm = ({ title, children }) => {
 
 // ── Studio Glimlach site palette ────────────────────────────────────────────
 const SG_PALETTE = [
-  { label: 'Zand',       value: '#F2E9DE' },
-  { label: 'Klei',       value: '#E1C5B0' },
-  { label: 'Salie',      value: '#CDD4B2' },
-  { label: 'Terracotta', value: '#D6927B' },
-  { label: 'Inkt',       value: '#000000' },
-  { label: 'Inkt zacht', value: '#2a2622' },
-  { label: 'Wit',        value: '#ffffff' },
+  { label: 'Crème-zand',        value: '#F7F4EB' },
+  { label: 'Wit linnen',        value: '#FDFCF8' },
+  { label: 'Zand donker',       value: '#ECE5D3' },
+  { label: 'Groen-grijs',       value: '#C9CBB3' },
+  { label: 'Salie-blauw',       value: '#8FA4A6' },
+  { label: 'Eucalyptus-olijf',  value: '#4A5844' },
+  { label: 'Wit',               value: '#ffffff' },
 ];
 
 const LS_KEY = 'sg_custom_palette';
@@ -304,10 +304,11 @@ const ColorPanel = ({ backgroundColor, textColor, onChangeBackground, onChangeTe
 // list below is only a fallback in case that inline script is missing.
 const FONT_FAMILY_OPTIONS = Array.isArray(window.sgFontOptions) && window.sgFontOptions.length ? window.sgFontOptions : [
   { label: 'Standaard', value: '' },
-  { label: 'Serif (Cormorant Garamond)', value: 'serif' },
-  { label: 'Schrijfschrift (Petit Formal Script)', value: 'script' },
-  { label: 'Sans-serif (Inter)', value: 'sans' },
-  { label: 'Mono (JetBrains Mono)', value: 'mono' },
+  { label: 'Great Vibes (titels, handschrift)', value: 'script' },
+  { label: 'Montserrat (tekst)', value: 'sans' },
+  { label: 'Cormorant Garamond (klassiek serif)', value: 'cormorant' },
+  { label: 'Petit Formal Script (sierlijk)', value: 'petit' },
+  { label: 'Inter (strak)', value: 'inter' },
 ];
 
 const TypographyPanel = ({ fontFamily, fontSize, onChangeFontFamily, onChangeFontSize }) => {
@@ -335,7 +336,7 @@ const TypographyPanel = ({ fontFamily, fontSize, onChangeFontFamily, onChangeFon
 // Shared quote control: lets a block offer an optional quote (own text,
 // font, size and colour), independent of its heading. Empty text means
 // no quote renders at all.
-const QuotePanel = ({ title = 'Quote', fontFamily, fontSize, color, onChangeFontFamily, onChangeFontSize, onChangeColor }) => {
+const QuotePanel = ({ title = 'Quote', fontFamily, fontSize, color, onChangeFontFamily, onChangeFontSize, onChangeColor, showColor = true }) => {
   const [customColors, setCustomColors] = useState(() => loadCustomColors());
 
   const addCustomColor = (swatch) => {
@@ -371,7 +372,7 @@ const QuotePanel = ({ title = 'Quote', fontFamily, fontSize, color, onChangeFont
         onChange: v => onChangeFontSize(v ? Math.max(10, parseInt(v) || 0) : 0),
         help: 'Leeg = standaard grootte.',
       }),
-      el(SgColorPicker, {
+      showColor && el(SgColorPicker, {
         label: 'Kleur',
         value: color,
         onChange: onChangeColor,
@@ -383,7 +384,225 @@ const QuotePanel = ({ title = 'Quote', fontFamily, fontSize, color, onChangeFont
   );
 };
 
+// Several colour pickers in one sidebar panel: colors = [{ label, value, onChange }].
+const ColorsPanel = ({ title = 'Kleuren', colors, initialOpen = true }) => {
+  const [customColors, setCustomColors] = useState(() => loadCustomColors());
+  const save = (next) => { try { localStorage.setItem(LS_KEY, JSON.stringify(next)); } catch {} return next; };
+  return el(InspectorControls, null,
+    el(PanelBody, { title, initialOpen },
+      ...colors.map((c, i) => el(SgColorPicker, {
+        key: i,
+        label: c.label,
+        value: c.value,
+        onChange: c.onChange,
+        customColors,
+        onAddColor: sw => setCustomColors(prev => save([...prev, sw])),
+        onRemoveColor: v => setCustomColors(prev => save(prev.filter(s => s.value !== v))),
+      }))
+    )
+  );
+};
+
+// Pick several images at once (or add/remove/reorder them): value = [{ id, url }].
+const GalleryField = ({ label, value = [], onChange, help }) => {
+  const images = Array.isArray(value) ? value : [];
+  const move = (from, to) => {
+    if (to < 0 || to >= images.length) return;
+    const next = [...images];
+    const [m] = next.splice(from, 1);
+    next.splice(to, 0, m);
+    onChange(next);
+  };
+  return el(FormField, null,
+    el('p', { style: { margin: '0 0 8px 0', fontSize: '12px', fontWeight: '600', textTransform: 'uppercase', color: '#555' } }, `${label} (${images.length})`),
+    help && el('p', { style: { fontSize: '12px', color: '#777', margin: '0 0 10px' } }, help),
+    el('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: '10px', marginBottom: '12px' } },
+      ...images.map((img, i) => el('div', { key: img.id || i, style: { position: 'relative', border: '1px solid #ddd', borderRadius: '4px', overflow: 'hidden', background: '#fff' } },
+        el('img', { src: img.url, style: { width: '100%', height: '90px', objectFit: 'cover', display: 'block' } }),
+        el('div', { style: { display: 'flex', justifyContent: 'space-between', padding: '4px' } },
+          el(Button, { size: 'small', disabled: i === 0, onClick: () => move(i, i - 1), label: 'Naar voren' }, '←'),
+          el(Button, { size: 'small', isDestructive: true, onClick: () => onChange(images.filter((_, j) => j !== i)), label: 'Verwijderen' }, '✕'),
+          el(Button, { size: 'small', disabled: i === images.length - 1, onClick: () => move(i, i + 1), label: 'Naar achteren' }, '→')
+        )
+      ))
+    ),
+    el(MediaUploadCheck, null,
+      el(MediaUpload, {
+        onSelect: (media) => onChange((Array.isArray(media) ? media : [media]).map(m => ({ id: m.id, url: m.sizes?.large?.url || m.url }))),
+        allowedTypes: ['image'],
+        multiple: true,
+        gallery: true,
+        value: images.map(i => i.id),
+        render: ({ open }) => el(Button, { variant: 'secondary', onClick: open }, images.length ? 'Foto\'s kiezen / wijzigen' : 'Foto\'s kiezen')
+      })
+    )
+  );
+};
+
+// Inline group of controls on one row.
+const Row = (...children) => el('div', { style: { display: 'grid', gridTemplateColumns: `repeat(${children.length}, 1fr)`, gap: '12px', alignItems: 'end' } }, ...children);
+
+// Shared "button" settings: text + opens booking form or goes to a URL.
+const ButtonFields = ({ title, text, action, url, onText, onAction, onUrl }) =>
+  el(FormField, null,
+    el('p', { style: { fontWeight: '600', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#555', margin: '0 0 10px' } }, title),
+    Row(
+      el(TextControl, { label: 'Tekst (leeg = geen knop)', value: text, onChange: onText }),
+      el(SelectControl, { label: 'Actie', value: action || 'url', options: [
+        { label: 'Gaat naar een pagina (URL)', value: 'url' },
+        { label: 'Opent het boekingsformulier', value: 'booking' },
+      ], onChange: onAction })
+    ),
+    (action || 'url') === 'url' && el(TextControl, { label: 'URL', value: url, onChange: onUrl, placeholder: '/portfolio/' })
+  );
+
 domReady(() => {
+  // Hero carousel (Studio Smile homepage opener)
+  registerBlockType('sg/hero-carousel', {
+    title: 'Foto carrousel (opening)', icon: 'images-alt2', category: 'theme',
+    description: 'Grote fotocarrousel bovenaan de pagina met twee knoppen in het midden.',
+    attributes: blockAttributes['sg/hero-carousel'],
+    edit: ({ attributes: a, setAttributes: set }) =>
+      el('div', null,
+        el(ColorsPanel, { colors: [
+          { label: 'Knop 1 achtergrond', value: a.button1Bg, onChange: v => set({ button1Bg: v }) },
+          { label: 'Knop 1 tekst',       value: a.button1Fg, onChange: v => set({ button1Fg: v }) },
+          { label: 'Knop 2 achtergrond', value: a.button2Bg, onChange: v => set({ button2Bg: v }) },
+          { label: 'Knop 2 tekst',       value: a.button2Fg, onChange: v => set({ button2Fg: v }) },
+          { label: 'Tekst over de foto\'s', value: a.textColor, onChange: v => set({ textColor: v }) },
+        ] }),
+        el(TypographyPanel, {
+          fontFamily: a.fontFamily, fontSize: a.fontSize,
+          onChangeFontFamily: v => set({ fontFamily: v }), onChangeFontSize: v => set({ fontSize: v }),
+        }),
+        el(QuotePanel, {
+          title: 'Lettertype ondertitel',
+          fontFamily: a.subtextFontFamily, fontSize: a.subtextFontSize, color: a.subtextColor,
+          onChangeFontFamily: v => set({ subtextFontFamily: v }), onChangeFontSize: v => set({ subtextFontSize: v }), onChangeColor: v => set({ subtextColor: v }),
+        }),
+        el(QuotePanel, {
+          title: 'Lettertype knoppen',
+          fontFamily: a.buttonFontFamily, fontSize: a.buttonFontSize, showColor: false,
+          onChangeFontFamily: v => set({ buttonFontFamily: v }), onChangeFontSize: v => set({ buttonFontSize: v }),
+        }),
+        el(BlockEditorForm, { title: 'Foto carrousel' },
+          el(GalleryField, { label: 'Foto\'s', value: a.images, onChange: v => set({ images: v }), help: 'Kies meerdere foto\'s; met ← → verander je de volgorde.' }),
+          el(FormField, null,
+            Row(
+              el(SelectControl, { label: 'Foto\'s naast elkaar (desktop)', value: String(a.slidesPerView), options: [
+                { label: '1 foto', value: '1' }, { label: '2 foto\'s', value: '2' }, { label: '3 foto\'s', value: '3' },
+              ], onChange: v => set({ slidesPerView: parseInt(v) }) }),
+              el(SelectControl, { label: 'Hoogte', value: a.height, options: [
+                { label: 'Volledig scherm', value: 'full' }, { label: 'Groot', value: 'tall' }, { label: 'Middel', value: 'medium' },
+              ], onChange: v => set({ height: v }) }),
+              el(TextControl, { label: 'Wissel elke (seconden, 0 = niet automatisch)', type: 'number', min: '0', value: String(a.interval), onChange: v => set({ interval: Math.max(0, parseInt(v) || 0) }) })
+            ),
+            Row(
+              el(SelectControl, { label: 'Positie knoppen', value: a.buttonPosition, options: [
+                { label: 'In het midden', value: 'center' }, { label: 'Onderaan in het midden', value: 'bottom' },
+              ], onChange: v => set({ buttonPosition: v }) }),
+              el(SelectControl, { label: 'Vorm knoppen', value: a.buttonShape, options: [
+                { label: 'Rond (pil)', value: 'pill' }, { label: 'Rechthoek', value: 'square' },
+              ], onChange: v => set({ buttonShape: v }) }),
+              el(TextControl, { label: 'Donkere waas over foto\'s (0–60%)', type: 'number', min: '0', max: '60', value: String(a.overlay), onChange: v => set({ overlay: Math.min(60, Math.max(0, parseInt(v) || 0)) }) })
+            )
+          ),
+          el(WysiwygField, { label: 'Titel over de foto\'s (optioneel)', value: a.heading, onChange: v => set({ heading: v }) }),
+          el(FormField, null, el(TextControl, { label: 'Ondertitel (optioneel)', value: a.subtext, onChange: v => set({ subtext: v }) })),
+          el(ButtonFields, { title: 'Knop 1', text: a.button1Text, action: a.button1Action, url: a.button1Url,
+            onText: v => set({ button1Text: v }), onAction: v => set({ button1Action: v }), onUrl: v => set({ button1Url: v }) }),
+          el(ButtonFields, { title: 'Knop 2', text: a.button2Text, action: a.button2Action, url: a.button2Url,
+            onText: v => set({ button2Text: v }), onAction: v => set({ button2Action: v }), onUrl: v => set({ button2Url: v }) })
+        )
+      ),
+    save: () => null
+  });
+
+  // Intro (short introduction: script title, photo, text, quote, signature)
+  registerBlockType('sg/intro', {
+    title: 'Introductie', icon: 'id-alt', category: 'theme',
+    description: 'Korte introductie met handgeschreven titel, foto en tekst. Alles is aan te passen: teksten, lettertypes, kleuren, fotovorm.',
+    attributes: blockAttributes['sg/intro'],
+    edit: ({ attributes: a, setAttributes: set }) => {
+      const textPanel = (title, key) => el(QuotePanel, {
+        title,
+        fontFamily: a[`${key}FontFamily`], fontSize: a[`${key}FontSize`], color: a[`${key}Color`],
+        onChangeFontFamily: v => set({ [`${key}FontFamily`]: v }),
+        onChangeFontSize: v => set({ [`${key}FontSize`]: v }),
+        onChangeColor: v => set({ [`${key}Color`]: v }),
+      });
+      return el('div', null,
+        el(ColorsPanel, { colors: [
+          { label: 'Achtergrond', value: a.backgroundColor, onChange: v => set({ backgroundColor: v }) },
+          { label: 'Tekst', value: a.textColor, onChange: v => set({ textColor: v }) },
+          { label: 'Accent (lijntjes, quote)', value: a.accentColor, onChange: v => set({ accentColor: v }) },
+          { label: 'Titel (leeg = tekstkleur)', value: a.titleColor, onChange: v => set({ titleColor: v }) },
+        ] }),
+        el(TypographyPanel, {
+          fontFamily: a.fontFamily, fontSize: a.fontSize,
+          onChangeFontFamily: v => set({ fontFamily: v }), onChangeFontSize: v => set({ fontSize: v }),
+        }),
+        textPanel('Lettertype ondertitel', 'subtitle'),
+        textPanel('Lettertype tekst', 'body'),
+        textPanel('Lettertype quote', 'quote'),
+        textPanel('Lettertype ondertekening', 'signature'),
+        el(BlockEditorForm, { title: 'Introductie' },
+          el(WysiwygField, { label: 'Titel (handgeschreven)', value: a.title, onChange: v => set({ title: v }) }),
+          el(FormField, null,
+            Row(
+              el(TextControl, { label: 'Titel schuin (graden, -15 t/m 15)', type: 'number', min: '-15', max: '15', value: String(a.titleRotation), onChange: v => set({ titleRotation: Math.max(-15, Math.min(15, parseInt(v) || 0)) }) }),
+              el(SelectControl, { label: 'Tekst uitlijnen', value: a.textAlign, options: [
+                { label: 'Links', value: 'left' }, { label: 'Midden', value: 'center' }, { label: 'Uitgevuld', value: 'justify' },
+              ], onChange: v => set({ textAlign: v }) }),
+              el(TextControl, { label: 'Anker (voor links als /#over)', value: a.anchorId, onChange: v => set({ anchorId: v }) })
+            )
+          ),
+          el(FormField, null, el(TextareaControl, { label: 'Ondertitel (hoofdletters, een regel per regel)', value: a.subtitle, onChange: v => set({ subtitle: v }) })),
+          el(WysiwygField, { label: 'Tekst', value: a.body, onChange: v => set({ body: v }) }),
+          el(FormField, null,
+            el(TextareaControl, { label: 'Quote (optioneel)', value: a.quote, onChange: v => set({ quote: v }) }),
+            el(TextControl, { label: 'Ondertekening (optioneel)', value: a.signature, onChange: v => set({ signature: v }) })
+          ),
+          el(ButtonFields, { title: 'Knop', text: a.buttonText, action: a.buttonAction, url: a.buttonUrl,
+            onText: v => set({ buttonText: v }), onAction: v => set({ buttonAction: v }), onUrl: v => set({ buttonUrl: v }) }),
+          el(FormField, null,
+            Row(
+              el(SelectControl, { label: 'Foto aan de', value: a.imagePosition, options: [
+                { label: 'Rechterkant', value: 'right' }, { label: 'Linkerkant', value: 'left' },
+              ], onChange: v => set({ imagePosition: v }) }),
+              el(SelectControl, { label: 'Vorm foto', value: a.imageShape, options: [
+                { label: 'Boog', value: 'arch' }, { label: 'Rechthoek', value: 'rect' }, { label: 'Afgeronde hoeken', value: 'soft' }, { label: 'Rond', value: 'circle' },
+              ], onChange: v => set({ imageShape: v }) }),
+              el(TextControl, { label: 'Label op de foto (optioneel)', value: a.imageLabel, onChange: v => set({ imageLabel: v }) })
+            ),
+            el(ToggleControl, {
+              label: 'Animatie: foto en tekst schuiven in beeld bij het scrollen',
+              checked: a.animate !== false,
+              onChange: v => set({ animate: v }),
+            }),
+            Row(
+              el(ImageSelect, { label: 'Foto', value: { id: a.imageId, url: a.imageUrl }, onChange: m => set({ imageId: m.id, imageUrl: m.url }) }),
+              el('div', null,
+                el(ImageSelect, { label: 'Tweede foto, overlappend (optioneel)', value: { id: a.image2Id, url: a.image2Url }, onChange: m => set({ image2Id: m.id, image2Url: m.url }) }),
+                a.image2Id && el(Button, { isDestructive: true, variant: 'link', onClick: () => set({ image2Id: undefined, image2Url: undefined }) }, 'Tweede foto weghalen')
+              )
+            )
+          ),
+          el(FormField, null,
+            Row(
+              el(SelectControl, { label: 'Achtergrond-effect', value: a.backgroundEffect, options: [
+                { label: 'Bladschaduw (natuurlijk reliëf)', value: 'leaves' }, { label: 'Eigen afbeelding', value: 'image' }, { label: 'Geen', value: 'none' },
+              ], onChange: v => set({ backgroundEffect: v }) }),
+              el(TextControl, { label: 'Sterkte effect (%)', type: 'number', min: '0', max: '100', value: String(a.effectStrength), onChange: v => set({ effectStrength: Math.max(0, Math.min(100, parseInt(v) || 0)) }) })
+            ),
+            a.backgroundEffect === 'image' && el(ImageSelect, { label: 'Achtergrondafbeelding', value: { id: a.backgroundImageId, url: a.backgroundImageUrl }, onChange: m => set({ backgroundImageId: m.id, backgroundImageUrl: m.url }) })
+          )
+        )
+      );
+    },
+    save: () => null
+  });
+
   // 0. Navigation
   registerBlockType('sg/navigation', {
     title: 'Site Navigation', icon: 'menu', category: 'theme',
@@ -706,7 +925,7 @@ domReady(() => {
   // 3b. Portfolio Full (dedicated portfolio page block)
   registerBlockType('sg/portfolio-full', {
     title: 'Portfolio overzicht', icon: 'images-alt2', category: 'theme',
-    description: 'Full portfolio page with masonry grid, category filters, and a booking CTA.',
+    description: 'Portfoliopagina met categorieën, een fotomuur zonder gaten en vergroten bij klikken.',
     attributes: blockAttributes['sg/portfolio-full'],
     edit: ({ attributes, setAttributes }) => {
       const shoots = attributes.shoots || [];
@@ -885,6 +1104,18 @@ domReady(() => {
 
           // ── Images ──
           el('div', { style: { padding: '14px' } },
+            el('div', { style: { maxWidth: '180px', marginBottom: '14px' } },
+              el(ImageSelect, {
+                label: 'Omslagfoto categorie (leeg = eerste foto)',
+                value: shoot.cover || {},
+                onChange: m => updateShoot(si, { cover: m && m.id ? { id: m.id, url: m.url } : null }),
+              }),
+              shoot.cover && shoot.cover.id ? el(Button, {
+                isDestructive: true, variant: 'link',
+                style: { fontSize: '11px', paddingLeft: 0 },
+                onClick: () => updateShoot(si, { cover: null }),
+              }, '✕ Omslag verwijderen') : null
+            ),
             imgEls.length === 0
               ? el('p', { style: { color: '#999', fontSize: '12px', margin: '0 0 12px' } }, 'Nog geen foto\'s. Voeg er een toe.')
               : el('div', {
@@ -896,12 +1127,12 @@ domReady(() => {
       });
 
       return el('div', null,
-        el(ColorPanel, {
-          backgroundColor: attributes.backgroundColor,
-          textColor: attributes.textColor,
-          onChangeBackground: v => setAttributes({ backgroundColor: v }),
-          onChangeText: v => setAttributes({ textColor: v }),
-        }),
+        el(ColorsPanel, { colors: [
+          { label: 'Achtergrond', value: attributes.backgroundColor, onChange: v => setAttributes({ backgroundColor: v }) },
+          { label: 'Tekst', value: attributes.textColor, onChange: v => setAttributes({ textColor: v }) },
+          { label: 'Accent (actieve categorie)', value: attributes.accentColor, onChange: v => setAttributes({ accentColor: v }) },
+          { label: 'Vlak achter foto’s', value: attributes.cardColor, onChange: v => setAttributes({ cardColor: v }) },
+        ] }),
         el(TypographyPanel, {
           fontFamily: attributes.fontFamily,
           fontSize: attributes.fontSize,
@@ -910,34 +1141,41 @@ domReady(() => {
         }),
         el(BlockEditorForm, { title: 'Portfolio overzicht' },
           el('p', { style: { color: '#666', marginBottom: '16px', fontStyle: 'italic' } },
-            "Sleep categorieën om te herordenen. Klik per foto op de ster (★) om te kiezen welke foto's op de 'Alles'-pagina verschijnen."
+            "Elke categorie krijgt een boogvormige foto als knop. Klik per foto op de ster (★) om te kiezen welke foto's onder 'Alles' verschijnen. Bezoekers kunnen elke foto groot openen."
           ),
 
           el(FormField, null,
-            el(TextControl, { label: 'Sectienummer', value: attributes.sectionNum, onChange: v => setAttributes({ sectionNum: v }) }),
-            el(TextControl, { label: 'Eyebrow tekst', value: attributes.eyebrow, onChange: v => setAttributes({ eyebrow: v }) }),
+            el(TextControl, { label: 'Kleine tekst boven de titel', value: attributes.eyebrow, onChange: v => setAttributes({ eyebrow: v }) }),
+            el(TextareaControl, { label: 'Introtekst onder de titel', value: attributes.intro, onChange: v => setAttributes({ intro: v }) }),
+            Row(
+              el(TextControl, {
+                label: 'Naam van "Alles"',
+                value: attributes.allLabel,
+                onChange: v => setAttributes({ allLabel: v }),
+              }),
+              el(SelectControl, {
+                label: 'Kolommen (desktop)',
+                value: String(attributes.columns ?? 3),
+                options: [{ label: '2', value: '2' }, { label: '3', value: '3' }, { label: '4', value: '4' }],
+                onChange: v => setAttributes({ columns: parseInt(v, 10) }),
+              }),
+            ),
             el(TextControl, {
-              label: 'Max. foto\'s per categorie op "Alles" (fallback)',
+              label: 'Foto’s per categorie op "Alles" (als er geen ★ is gekozen)',
               type: 'number', min: '1',
               value: String(attributes.allPageMax ?? 4),
               onChange: v => setAttributes({ allPageMax: Math.max(1, parseInt(v) || 4) }),
-              help: 'Wordt alleen gebruikt als er geen foto\'s expliciet als ★ zijn gemarkeerd binnen een categorie.',
             }),
-            el(TextControl, {
-              label: '"Kijk meer"-knop tekst (op de "Alles"-tab, per categorie)',
-              value: attributes.moreText,
-              onChange: v => setAttributes({ moreText: v }),
-              help: 'Verschijnt als tegel na de getoonde foto\'s van elke categorie op "Alles", en schakelt naar die categorie.',
-            }),
-            el(TextControl, {
-              label: 'Naam van de "Alles"-tab',
-              value: attributes.allLabel,
-              onChange: v => setAttributes({ allLabel: v }),
+            el(ToggleControl, {
+              label: 'Bladerschaduw op de achtergrond',
+              checked: attributes.showLeaves !== false,
+              onChange: v => setAttributes({ showLeaves: v }),
             }),
           ),
           el(WysiwygField, { label: 'Koptekst', value: attributes.heading, onChange: v => setAttributes({ heading: v }) }),
           el(FormField, null,
-            el(TextControl, { label: 'CTA-tekst (boven de Plan afspraak knop)', value: attributes.ctaText, onChange: v => setAttributes({ ctaText: v }) })
+            el(TextControl, { label: 'Afsluitende tekst', value: attributes.ctaText, onChange: v => setAttributes({ ctaText: v }) }),
+            el(TextControl, { label: 'Knoptekst (opent het boekingsformulier, leeg = geen knop)', value: attributes.ctaButtonText, onChange: v => setAttributes({ ctaButtonText: v }) })
           ),
 
           el('div', { style: { marginTop: '8px' } },
@@ -1174,7 +1412,7 @@ domReady(() => {
 
   // 4b. Client Reviews (inline — no CPT needed)
   registerBlockType('sg/client-reviews', {
-    title: 'Client Reviews', icon: 'format-chat', category: 'theme',
+    title: 'Reviews', icon: 'format-chat', category: 'theme',
     description: 'Toon klantreviews rechtstreeks in het blok — geen apart berichttype nodig.',
     attributes: blockAttributes['sg/client-reviews'],
     edit: ({ attributes, setAttributes }) => {
@@ -1246,31 +1484,55 @@ domReady(() => {
         )
       );
 
+      const set = setAttributes, a = attributes;
+      const textPanel = (title, key) => el(QuotePanel, {
+        title, fontFamily: a[`${key}FontFamily`], fontSize: a[`${key}FontSize`], color: a[`${key}Color`],
+        onChangeFontFamily: v => set({ [`${key}FontFamily`]: v }), onChangeFontSize: v => set({ [`${key}FontSize`]: v }), onChangeColor: v => set({ [`${key}Color`]: v }),
+      });
       return el('div', null,
-        el(ColorPanel, {
-          backgroundColor: attributes.backgroundColor,
-          textColor: attributes.textColor,
-          onChangeBackground: v => setAttributes({ backgroundColor: v }),
-          onChangeText: v => setAttributes({ textColor: v }),
-        }),
+        el(ColorsPanel, { colors: [
+          { label: 'Achtergrond', value: a.backgroundColor, onChange: v => set({ backgroundColor: v }) },
+          { label: 'Tekst', value: a.textColor, onChange: v => set({ textColor: v }) },
+          { label: 'Kaart', value: a.cardColor, onChange: v => set({ cardColor: v }) },
+          { label: 'Sterren', value: a.starColor, onChange: v => set({ starColor: v }) },
+        ] }),
         el(TypographyPanel, {
           fontFamily: attributes.fontFamily,
           fontSize: attributes.fontSize,
           onChangeFontFamily: v => setAttributes({ fontFamily: v }),
           onChangeFontSize: v => setAttributes({ fontSize: v }),
         }),
-        el(BlockEditorForm, { title: 'Client Reviews' },
+        textPanel('Lettertype reviewtekst', 'quote'),
+        textPanel('Lettertype naam', 'name'),
+        el(BlockEditorForm, { title: 'Reviews' },
           el('p', { style: { color: '#666', marginBottom: '16px', fontStyle: 'italic' } },
             'Voeg klantreviews rechtstreeks toe. Ze worden opgeslagen in dit blok — geen apart berichttype nodig.'
           ),
 
           el(FormField, null,
-            el('div', { style: { display: 'grid', gridTemplateColumns: '80px 1fr', gap: '12px', alignItems: 'end' } },
-              el(TextControl, { label: 'N° label', value: attributes.sectionNum, onChange: v => setAttributes({ sectionNum: v }), placeholder: 'N°05' }),
-              el(TextControl, { label: 'Eyebrow', value: attributes.eyebrow, onChange: v => setAttributes({ eyebrow: v }) }),
+            Row(
+              el(TextControl, { label: 'Klein kopje boven de titel', value: attributes.eyebrow, onChange: v => setAttributes({ eyebrow: v }) }),
+              el(TextControl, { label: 'Anker (voor links als /#reviews)', value: attributes.anchorId, onChange: v => setAttributes({ anchorId: v }) })
             )
           ),
           el(WysiwygField, { label: 'Titel', value: attributes.heading, onChange: v => setAttributes({ heading: v }) }),
+          el(FormField, null,
+            el('p', { style: { fontWeight: '600', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#555', margin: '0 0 6px' } }, 'Google reviews'),
+            el('p', { style: { fontSize: '12px', color: '#777', margin: '0 0 10px' } }, 'Plak hier de links van je Google Bedrijfsprofiel. Leeg laten = de Google-balk wordt niet getoond. Score en aantal vul je zelf in (optioneel).'),
+            Row(
+              el(TextControl, { label: 'Link naar je Google reviews', value: a.googleUrl, onChange: v => set({ googleUrl: v }), placeholder: 'https://g.page/r/...' }),
+              el(TextControl, { label: 'Linktekst', value: a.googleLinkText, onChange: v => set({ googleLinkText: v }) })
+            ),
+            Row(
+              el(TextControl, { label: '"Schrijf een review"-link', value: a.googleWriteUrl, onChange: v => set({ googleWriteUrl: v }), placeholder: 'https://g.page/r/.../review' }),
+              el(TextControl, { label: 'Linktekst', value: a.googleWriteText, onChange: v => set({ googleWriteText: v }) })
+            ),
+            Row(
+              el(TextControl, { label: 'Score (bijv. 5,0)', value: a.googleRating, onChange: v => set({ googleRating: v }) }),
+              el(TextControl, { label: 'Aantal reviews', value: a.googleCount, onChange: v => set({ googleCount: v }) }),
+              el(TextControl, { label: 'Tekst als er geen score is', value: a.googleIntro, onChange: v => set({ googleIntro: v }) })
+            )
+          ),
 
           el('div', { style: { marginTop: '8px' } },
             el('div', {
@@ -1671,96 +1933,104 @@ domReady(() => {
 
   // 10. Price Overview
   registerBlockType('sg/prices', {
-    title: 'Price Overview', icon: 'tag', category: 'theme',
-    description: 'Display your photoshoot packages with name, subtitle, price, and included services.',
+    title: 'Aanbod / prijzen', icon: 'tag', category: 'theme',
+    description: 'Overzicht van je shoots: titel, foto, prijs, korte opsomming en een "meer info"-knop.',
     attributes: blockAttributes['sg/prices'],
-    edit: ({ attributes, setAttributes }) => {
-      const updatePkg = (index, key, val) => {
-        const pkgs = [...attributes.packages];
-        pkgs[index] = { ...pkgs[index], [key]: val };
-        setAttributes({ packages: pkgs });
-      };
+    edit: ({ attributes: a, setAttributes: set }) => {
+      const pkgs = a.packages || [];
+      const update = (i, key, val) => { const next = [...pkgs]; next[i] = { ...next[i], [key]: val }; set({ packages: next }); };
+      const move = (from, to) => { const next = [...pkgs]; const [m] = next.splice(from, 1); next.splice(to, 0, m); set({ packages: next }); };
+      const textPanel = (title, key) => el(QuotePanel, {
+        title, fontFamily: a[`${key}FontFamily`], fontSize: a[`${key}FontSize`], color: a[`${key}Color`],
+        onChangeFontFamily: v => set({ [`${key}FontFamily`]: v }), onChangeFontSize: v => set({ [`${key}FontSize`]: v }), onChangeColor: v => set({ [`${key}Color`]: v }),
+      });
 
-      const movePkg = (from, to) => {
-        const pkgs = [...attributes.packages];
-        const [moved] = pkgs.splice(from, 1);
-        pkgs.splice(to, 0, moved);
-        setAttributes({ packages: pkgs });
-      };
-
-      const lastIndex = attributes.packages.length - 1;
-
-      const pkgElements = attributes.packages.map((pkg, i) =>
-        el('div', {
-          key: i,
-          style: { marginBottom: '12px', background: '#f8f9f9', padding: '16px', borderRadius: '4px', border: '1px solid #ddd' }
-        },
+      const pkgEls = pkgs.map((pkg, i) =>
+        el('div', { key: i, style: { marginBottom: '12px', background: '#f8f9f9', padding: '16px', borderRadius: '4px', border: '1px solid #ddd' } },
           el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' } },
-            el('strong', { style: { fontSize: '13px' } }, `Package ${i + 1}`),
-            el('div', { style: { display: 'flex', alignItems: 'center', gap: '4px' } },
-              el(Button, { variant: 'secondary', size: 'small', label: 'Move up', disabled: i === 0, onClick: () => movePkg(i, i - 1) }, '↑ Up'),
-              el(Button, { variant: 'secondary', size: 'small', label: 'Move down', disabled: i === lastIndex, onClick: () => movePkg(i, i + 1) }, '↓ Down'),
-              el(Button, {
-                isDestructive: true, variant: 'link',
-                style: { marginLeft: '8px' },
-                onClick: () => {
-                  const pkgs = [...attributes.packages];
-                  pkgs.splice(i, 1);
-                  setAttributes({ packages: pkgs });
-                }
-              }, '✕ Remove')
+            el('strong', { style: { fontSize: '13px' } }, pkg.name || `Shoot ${i + 1}`),
+            el('div', { style: { display: 'flex', gap: '4px' } },
+              el(Button, { variant: 'secondary', size: 'small', disabled: i === 0, onClick: () => move(i, i - 1) }, '↑'),
+              el(Button, { variant: 'secondary', size: 'small', disabled: i === pkgs.length - 1, onClick: () => move(i, i + 1) }, '↓'),
+              el(Button, { isDestructive: true, variant: 'link', style: { marginLeft: '8px' }, onClick: () => set({ packages: pkgs.filter((_, j) => j !== i) }) }, '✕ Verwijderen')
             )
           ),
-          el('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' } },
-            el(TextControl, { label: 'Name',     value: pkg.name,     onChange: v => updatePkg(i, 'name', v) }),
-            el(TextControl, { label: 'Subtitle', value: pkg.sub,      onChange: v => updatePkg(i, 'sub',  v) }),
-            el(TextControl, { label: 'Price (e.g. € 295)', value: pkg.price, onChange: v => updatePkg(i, 'price', v) }),
-            el(TextControl, { label: 'Includes', value: pkg.includes, onChange: v => updatePkg(i, 'includes', v) }),
-            el(TextControl, { label: 'Page URL (e.g. /newborn-shoot)', value: pkg.url || '', onChange: v => updatePkg(i, 'url', v) })
+          el('div', { style: { display: 'grid', gridTemplateColumns: '160px 1fr', gap: '16px' } },
+            el(ImageSelect, { label: 'Foto', value: { id: pkg.imageId, url: pkg.imageUrl }, onChange: m => { const next = [...pkgs]; next[i] = { ...next[i], imageId: m.id, imageUrl: m.url }; set({ packages: next }); } }),
+            el('div', null,
+              Row(
+                el(TextControl, { label: 'Titel', value: pkg.name, onChange: v => update(i, 'name', v) }),
+                el(TextControl, { label: 'Label boven de kaart', value: pkg.sub, onChange: v => update(i, 'sub', v), placeholder: '0 – 3 weken' })
+              ),
+              Row(
+                el(TextControl, { label: 'Voor de prijs (optioneel)', value: pkg.pricePrefix || '', onChange: v => update(i, 'pricePrefix', v), placeholder: 'vanaf' }),
+                el(TextControl, { label: 'Prijs', value: pkg.price, onChange: v => update(i, 'price', v), placeholder: '€ 295' })
+              ),
+              el(TextareaControl, { label: 'Wat zit erin (één punt per regel)', value: pkg.includes, onChange: v => update(i, 'includes', v), rows: 4 }),
+              Row(
+                el(TextControl, { label: 'Pagina voor "meer info" (leeg = opent boeking)', value: pkg.url || '', onChange: v => update(i, 'url', v), placeholder: '/newborn-shoot' }),
+                el(TextControl, { label: 'Eigen tekst "meer info"-knop (optioneel)', value: pkg.buttonText || '', onChange: v => update(i, 'buttonText', v) })
+              )
+            )
           )
         )
       );
 
       return el('div', null,
-        el(ColorPanel, {
-          backgroundColor: attributes.backgroundColor,
-          textColor: attributes.textColor,
-          onChangeBackground: v => setAttributes({ backgroundColor: v }),
-          onChangeText: v => setAttributes({ textColor: v }),
-        }),
+        el(ColorsPanel, { colors: [
+          { label: 'Achtergrond', value: a.backgroundColor, onChange: v => set({ backgroundColor: v }) },
+          { label: 'Tekst', value: a.textColor, onChange: v => set({ textColor: v }) },
+          { label: 'Kaart', value: a.cardColor, onChange: v => set({ cardColor: v }) },
+          { label: 'Label boven de kaart', value: a.tagColor, onChange: v => set({ tagColor: v }) },
+          { label: 'Knop', value: a.buttonColor, onChange: v => set({ buttonColor: v }) },
+          { label: 'Knoptekst', value: a.buttonTextColor, onChange: v => set({ buttonTextColor: v }) },
+        ] }),
         el(TypographyPanel, {
-          fontFamily: attributes.fontFamily,
-          fontSize: attributes.fontSize,
-          onChangeFontFamily: v => setAttributes({ fontFamily: v }),
-          onChangeFontSize: v => setAttributes({ fontSize: v }),
+          fontFamily: a.fontFamily, fontSize: a.fontSize,
+          onChangeFontFamily: v => set({ fontFamily: v }), onChangeFontSize: v => set({ fontSize: v }),
         }),
-        el(BlockEditorForm, { title: 'Price Overview' },
-        el('p', { style: { color: '#666', marginBottom: '16px', fontStyle: 'italic' } }, 'List your photoshoot packages with a price and short description. Each card links to the booking modal.'),
-        el(FormField, null,
-          el(TextControl, { label: 'Section Number', value: attributes.sectionNum, onChange: v => setAttributes({ sectionNum: v }) }),
-          el(TextControl, { label: 'Eyebrow', value: attributes.eyebrow, onChange: v => setAttributes({ eyebrow: v }) })
-        ),
-        el(WysiwygField, { label: 'Heading', value: attributes.heading, onChange: v => setAttributes({ heading: v }) }),
-        el(FormField, null,
-          el('p', { style: { fontWeight: '600', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#555', marginBottom: '12px' } }, 'Packages'),
-          ...pkgElements,
-          el(Button, {
-            isSecondary: true,
-            style: { marginTop: '8px' },
-            onClick: () => setAttributes({ packages: [...attributes.packages, { name: 'Nieuwe shoot', sub: '', price: '€ 0', includes: '' }] })
-          }, '+ Add package')
-        ),
-        el(FormField, null,
-          el(TextareaControl, { label: 'Footnote', value: attributes.note, onChange: v => setAttributes({ note: v }), help: 'Shown below the grid in italic. E.g. pricing notes, travel costs.' })
-        ),
-        el(FormField, null,
-          el('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' } },
-            el(TextControl, { label: 'Linktekst (pakket met URL)', value: attributes.moreInfoText, onChange: v => setAttributes({ moreInfoText: v }) }),
-            el(TextControl, { label: 'Linktekst (pakket zonder URL, opent boeking)', value: attributes.bookText, onChange: v => setAttributes({ bookText: v }) })
+        textPanel('Lettertype ondertitel', 'subtitle'),
+        textPanel('Lettertype titel per shoot', 'cardTitle'),
+        textPanel('Lettertype prijs', 'price'),
+        el(BlockEditorForm, { title: 'Aanbod / prijzen' },
+          el(WysiwygField, { label: 'Titel', value: a.heading, onChange: v => set({ heading: v }) }),
+          el(FormField, null,
+            Row(
+              el(TextControl, { label: 'Ondertitel', value: a.eyebrow, onChange: v => set({ eyebrow: v }) }),
+              el(SelectControl, { label: 'Kaarten naast elkaar', value: String(a.columns || 0), options: [
+                { label: 'Automatisch', value: '0' }, { label: '2', value: '2' }, { label: '3', value: '3' }, { label: '4', value: '4' },
+              ], onChange: v => set({ columns: parseInt(v) }) }),
+              el(TextControl, { label: 'Anker (voor links als /#aanbod)', value: a.anchorId, onChange: v => set({ anchorId: v }) })
+            )
+          ),
+          el(FormField, null,
+            el('p', { style: { fontWeight: '600', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#555', marginBottom: '12px' } }, 'Shoots'),
+            ...pkgEls,
+            el(Button, { variant: 'secondary', onClick: () => set({ packages: [...pkgs, { name: 'Nieuwe shoot', sub: '', price: '€ 0', includes: '' }] }) }, '+ Shoot toevoegen')
+          ),
+          el(FormField, null,
+            Row(
+              el(TextControl, { label: 'Tekst knop naar de infopagina', value: a.moreInfoText, onChange: v => set({ moreInfoText: v }) }),
+              el(TextControl, { label: 'Tekst knop "direct plannen"', value: a.bookText, onChange: v => set({ bookText: v }) })
+            ),
+            el(ToggleControl, {
+              label: 'Ook een knop om de shoot direct te plannen',
+              help: 'Opent het boekingsformulier met deze shoot al gekozen. Een shoot zonder infopagina krijgt deze knop altijd.',
+              checked: a.showBookButton !== false,
+              onChange: v => set({ showBookButton: v }),
+            })
+          ),
+          el(FormField, null,
+            el('p', { style: { fontWeight: '600', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#555', margin: '0 0 10px' } }, 'Losse melding onder de kaarten (bijv. minishoots)'),
+            el(TextControl, { label: 'Kopje', value: a.noteTitle, onChange: v => set({ noteTitle: v }) }),
+            el(TextareaControl, { label: 'Tekst', value: a.note, onChange: v => set({ note: v }) }),
+            Row(
+              el(TextControl, { label: 'Linktekst', value: a.noteLinkText, onChange: v => set({ noteLinkText: v }) }),
+              el(TextControl, { label: 'Link (bijv. je Instagram)', value: a.noteLinkUrl, onChange: v => set({ noteLinkUrl: v }), placeholder: 'https://www.instagram.com/...' })
+            )
           )
         )
-      )
-    );
+      );
     },
     save: () => null
   });

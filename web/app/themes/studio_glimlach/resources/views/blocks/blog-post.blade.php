@@ -1,6 +1,6 @@
 @php
-  $bg         = $attributes->backgroundColor    ?? '#F2E9DE';
-  $fg         = $attributes->textColor          ?? '#000000';
+  $bg         = $attributes->backgroundColor    ?? '#F7F4EB';
+  $fg         = $attributes->textColor          ?? '#4A5844';
   $backUrl    = $attributes->backUrl            ?? '/blog-overview/';
   $backLabel  = $attributes->backLabel          ?? '← Terug naar blog';
   $category   = $attributes->category          ?? 'Verhalen'; // matches editor default

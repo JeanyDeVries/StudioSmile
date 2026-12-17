@@ -1,6 +1,6 @@
 @php
-  $bg = $attributes->backgroundColor ?? '#E1C5B0';
-  $fg = $attributes->textColor       ?? '#000000';
+  $bg = $attributes->backgroundColor ?? '#ECE5D3';
+  $fg = $attributes->textColor       ?? '#4A5844';
 @endphp
 <section class="cta {{ $attributes->className ?? '' }}" style="background-color: {{ $bg }}; color: {{ $fg }};">
   <div class="eyebrow reveal" style="margin-bottom: 16px;">{{ $attributes->eyebrow ?? 'Afspraak maken' }}</div>

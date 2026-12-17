@@ -24,7 +24,7 @@ final class ListTable extends WP_List_Table
             'cb' => '<input type="checkbox" />',
             'name' => 'Naam',
             'shoot_type' => 'Type shoot',
-            'preferred_dates' => 'Voorkeursdatums',
+            'preferred_dates' => 'Voorkeur',
             'status' => 'Status',
             'scheduled_at' => 'Ingepland op',
             'created_at_gmt' => 'Ontvangen',
@@ -141,7 +141,7 @@ final class ListTable extends WP_List_Table
     protected function column_preferred_dates($item): string
     {
         return implode('<br>', array_map(
-            static fn(string $date): string => esc_html(wp_date('D j M Y', strtotime($date . ' 12:00:00'))),
+            static fn(string $date): string => esc_html(Mailer::formatDate($date)),
             $item->preferred_dates,
         ));
     }
