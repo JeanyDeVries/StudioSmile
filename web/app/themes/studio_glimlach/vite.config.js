@@ -9,7 +9,8 @@ if (! process.env.APP_URL) {
 }
 
 export default defineConfig({
-  base: '/app/themes/studio_glimlach/public/build/',
+  // VITE_BASE lets a build target a plain WordPress (wp-content) install.
+  base: process.env.VITE_BASE || '/app/themes/studio_glimlach/public/build/',
   plugins: [
     tailwindcss(),
     laravel({

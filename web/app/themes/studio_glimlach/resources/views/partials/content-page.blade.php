@@ -7,7 +7,7 @@
 @if($isTextPage)
   <article class="text-page">
     <header class="text-page-head">
-      <div class="eyebrow">Studio Glimlach</div>
+      <div class="eyebrow">{{ get_bloginfo('name') }}</div>
       <h1 class="h-1">{{ \App\sg_plain(get_the_title()) }}</h1>
       <p class="text-page-updated">Laatst bijgewerkt: {{ get_the_modified_date('j F Y') }}</p>
     </header>

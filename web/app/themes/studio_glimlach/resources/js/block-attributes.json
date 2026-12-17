@@ -2,11 +2,11 @@
   "sg/navigation": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#F7F4EB"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "logoId": {
       "type": "number"
@@ -18,30 +18,40 @@
       "type": "array",
       "default": [
         {
-          "label": "Over ons",
-          "url": "#over",
-          "newTab": false
-        },
-        {
-          "label": "Portfolio",
-          "url": "#portfolio",
+          "label": "Home",
+          "url": "/",
+          "side": "left",
           "newTab": false
         },
         {
           "label": "Blog",
-          "url": "#blog",
+          "url": "/blog-overview/",
+          "side": "left",
           "newTab": false
         },
         {
-          "label": "Contact",
-          "url": "#contact",
+          "label": "Aanbod",
+          "url": "/#aanbod",
+          "side": "left",
+          "newTab": false
+        },
+        {
+          "label": "Galerij",
+          "url": "/portfolio/",
+          "side": "right",
+          "newTab": false
+        },
+        {
+          "label": "Over mij",
+          "url": "/#over",
+          "side": "right",
           "newTab": false
         }
       ]
     },
     "ctaText": {
       "type": "string",
-      "default": "Plan afspraak"
+      "default": "Boek jouw shoot"
     },
     "ctaIsBooking": {
       "type": "boolean",
@@ -109,11 +119,11 @@
   "sg/about": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#F7F4EB"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "heading": {
       "type": "string",
@@ -161,11 +171,11 @@
   "sg/portfolio": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#FDFCF8"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "heading": {
       "type": "string",
@@ -201,7 +211,7 @@
     },
     "quote": {
       "type": "string",
-      "default": "een glimlach zegt alles"
+      "default": "een smile zegt alles"
     },
     "quoteFontFamily": {
       "type": "string",
@@ -219,27 +229,23 @@
   "sg/portfolio-full": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#FDFCF8"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "heading": {
       "type": "string",
-      "default": "Ons <span class=\"italic\" style=\"font-weight:300;\">portfolio</span>"
+      "default": "Portfolio"
     },
     "eyebrow": {
       "type": "string",
-      "default": "Alle shoots · 2024–2026"
-    },
-    "sectionNum": {
-      "type": "string",
-      "default": "N°03"
+      "default": "Studio Smile"
     },
     "ctaText": {
       "type": "string",
-      "default": "Ook zulke foto’s van jullie gezin?"
+      "default": "Zin in een shoot?"
     },
     "shoots": {
       "type": "array",
@@ -248,10 +254,6 @@
     "allPageMax": {
       "type": "number",
       "default": 4
-    },
-    "moreText": {
-      "type": "string",
-      "default": "Kijk meer"
     },
     "fontFamily": {
       "type": "string",
@@ -264,16 +266,40 @@
     "allLabel": {
       "type": "string",
       "default": "Alles"
+    },
+    "intro": {
+      "type": "string",
+      "default": "Kies een categorie om alleen die foto's te zien, of blader door een greep uit alles. Klik op een foto om hem groot te bekijken."
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#8FA4A6"
+    },
+    "cardColor": {
+      "type": "string",
+      "default": "#ECE5D3"
+    },
+    "columns": {
+      "type": "number",
+      "default": 3
+    },
+    "showLeaves": {
+      "type": "boolean",
+      "default": true
+    },
+    "ctaButtonText": {
+      "type": "string",
+      "default": "Plan je shoot"
     }
   },
   "sg/portfolio-stack": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#F7F4EB"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "heading": {
       "type": "string",
@@ -303,11 +329,11 @@
   "sg/testimonials": {
     "backgroundColor": {
       "type": "string",
-      "default": "#CDD4B2"
+      "default": "#ECE5D3"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "heading": {
       "type": "string",
@@ -329,15 +355,11 @@
   "sg/client-reviews": {
     "backgroundColor": {
       "type": "string",
-      "default": "#CDD4B2"
+      "default": "#ECE5D3"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
-    },
-    "sectionNum": {
-      "type": "string",
-      "default": ""
+      "default": "#4A5844"
     },
     "eyebrow": {
       "type": "string",
@@ -345,27 +367,27 @@
     },
     "heading": {
       "type": "string",
-      "default": "Wat ouders zeggen"
+      "default": "Wat klanten zeggen"
     },
     "reviews": {
       "type": "array",
       "default": [
         {
-          "quote": "Wat een geweldige ervaring! Jullie hebben precies de sfeer gevangen die we zochten.",
-          "name": "Lisa & Tom",
-          "tag": "Newborn shoot",
+          "quote": "Wat een fijne ervaring! Jaimy nam alle tijd en de sfeer was zo ontspannen dat ons kindje gewoon zichzelf kon zijn.",
+          "name": "Voorbeeld",
+          "tag": "Newbornshoot",
           "stars": 5
         },
         {
-          "quote": "Zo ontspannen, zo lief voor de kinderen. De foto's zijn prachtig geworden.",
-          "name": "Emma de Vries",
+          "quote": "Zo lief voor de kinderen en de foto's zijn prachtig geworden. Precies wie ze nu zijn.",
+          "name": "Voorbeeld",
           "tag": "Gezinsshoot",
           "stars": 5
         },
         {
-          "quote": "Al onze twijfels verdwenen zodra we binnenkwamen. Aanrader voor iedereen!",
-          "name": "Sanne & Pieter",
-          "tag": "Baby shoot",
+          "quote": "De cakesmash was een feestje! We kijken de foto's steeds opnieuw terug.",
+          "name": "Voorbeeld",
+          "tag": "Cakesmash",
           "stars": 5
         }
       ]
@@ -377,16 +399,80 @@
     "fontSize": {
       "type": "number",
       "default": 0
+    },
+    "anchorId": {
+      "type": "string",
+      "default": "reviews"
+    },
+    "cardColor": {
+      "type": "string",
+      "default": "#FDFCF8"
+    },
+    "starColor": {
+      "type": "string",
+      "default": "#8FA4A6"
+    },
+    "quoteFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "quoteFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "quoteColor": {
+      "type": "string",
+      "default": ""
+    },
+    "nameFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "nameFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "nameColor": {
+      "type": "string",
+      "default": ""
+    },
+    "googleUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "googleLinkText": {
+      "type": "string",
+      "default": "Bekijk alle reviews"
+    },
+    "googleWriteUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "googleWriteText": {
+      "type": "string",
+      "default": "Schrijf een review"
+    },
+    "googleRating": {
+      "type": "string",
+      "default": ""
+    },
+    "googleCount": {
+      "type": "string",
+      "default": ""
+    },
+    "googleIntro": {
+      "type": "string",
+      "default": "Ook een review achterlaten op Google?"
     }
   },
   "sg/blog-preview": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#FDFCF8"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "sectionNum": {
       "type": "string",
@@ -398,7 +484,7 @@
     },
     "heading": {
       "type": "string",
-      "default": "Uit ons <span class=\"script\" style=\"color: var(--terracotta); font-size: 0.9em;\">dagboek</span>"
+      "default": "Een kijkje achter de schermen"
     },
     "blogUrl": {
       "type": "string",
@@ -406,7 +492,7 @@
     },
     "blogLinkLabel": {
       "type": "string",
-      "default": "Naar het blog"
+      "default": "Naar alle blogs"
     },
     "source": {
       "type": "string",
@@ -430,17 +516,17 @@
     },
     "readMoreText": {
       "type": "string",
-      "default": "Lees meer →"
+      "default": "Lees verder"
     }
   },
   "sg/faq": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#F7F4EB"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "heading": {
       "type": "string",
@@ -471,11 +557,11 @@
   "sg/instagram": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#F7F4EB"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "eyebrow": {
       "type": "string",
@@ -536,11 +622,11 @@
   "sg/catching-finisher": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#F7F4EB"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "eyebrow": {
       "type": "string",
@@ -570,11 +656,11 @@
   "sg/cta": {
     "backgroundColor": {
       "type": "string",
-      "default": "#E1C5B0"
+      "default": "#ECE5D3"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "eyebrow": {
       "type": "string",
@@ -626,58 +712,54 @@
   "sg/prices": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#F7F4EB"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "heading": {
       "type": "string",
-      "default": "Onze <span class=\"italic\">tarieven</span>"
+      "default": "Jouw ervaring"
     },
     "eyebrow": {
       "type": "string",
-      "default": "Wat het kost"
-    },
-    "sectionNum": {
-      "type": "string",
-      "default": "N°04"
+      "default": "Kies de ervaring die bij jou past"
     },
     "note": {
       "type": "string",
-      "default": "Bij elke shoot krijg je een online galerij, en je kunt de foto’s twee weken downloaden. Woon je verder dan 15 km weg? Dan spreken we vooraf reiskosten af."
+      "default": "Houd mijn socials in de gaten: een paar keer per jaar organiseer ik minishoots met een leuk thema, voor een kleinere prijs."
     },
     "packages": {
       "type": "array",
       "default": [
         {
-          "name": "Newborn shoot",
-          "sub": "0 – 2 weken",
+          "name": "Zwangerschap & newborn",
+          "sub": "Zwanger · 0 – 3 weken",
           "price": "€ 295",
-          "includes": "Thuis of in studio · 1,5 uur · 15+ bewerkte foto's",
+          "includes": "Shoot in mijn studio in Almere\nCirca 1,5 uur\n15 bewerkte foto's\nOnline galerij",
           "url": "/newborn-shoot"
         },
         {
-          "name": "Baby & sitter",
-          "sub": "3 – 12 maanden",
-          "price": "€ 245",
-          "includes": "Studio · 1 uur · 12+ bewerkte foto's",
+          "name": "Sittersessie",
+          "sub": "7 – 10 maanden",
+          "price": "€ 195",
+          "includes": "Shoot in mijn studio in Almere\nCirca 1 uur\n12 bewerkte foto's\nOnline galerij",
           "url": "/baby-sitter"
         },
         {
-          "name": "Gezinsshoot",
-          "sub": "Alle leeftijden",
-          "price": "€ 275",
-          "includes": "Buiten of thuis · 1,5 uur · 15+ bewerkte foto's",
-          "url": "/gezinsshoot"
+          "name": "Cakesmash & splash",
+          "sub": "Rond de 1e verjaardag",
+          "price": "€ 225",
+          "includes": "Taart en decor inbegrepen\nAfsluiten met een badje\n12 bewerkte foto's\nOnline galerij",
+          "url": "/cakesmash"
         },
         {
-          "name": "Mini shoot",
-          "sub": "Snel & intiem",
-          "price": "€ 149",
-          "includes": "Studio · 30 min · 6 bewerkte foto's",
-          "url": "/mini-shoot"
+          "name": "Gezin & familie",
+          "sub": "Alle leeftijden",
+          "price": "€ 245",
+          "includes": "In de studio of buiten\nCirca 1 uur\n15 bewerkte foto's\nOnline galerij",
+          "url": "/gezinsshoot"
         }
       ]
     },
@@ -691,21 +773,97 @@
     },
     "moreInfoText": {
       "type": "string",
-      "default": "Meer info →"
+      "default": "Meer info"
     },
     "bookText": {
       "type": "string",
-      "default": "Plan deze shoot →"
+      "default": "Plan deze shoot"
+    },
+    "anchorId": {
+      "type": "string",
+      "default": "aanbod"
+    },
+    "columns": {
+      "type": "number",
+      "default": 0
+    },
+    "cardColor": {
+      "type": "string",
+      "default": "#FDFCF8"
+    },
+    "tagColor": {
+      "type": "string",
+      "default": "#ECE5D3"
+    },
+    "buttonColor": {
+      "type": "string",
+      "default": "#4A5844"
+    },
+    "buttonTextColor": {
+      "type": "string",
+      "default": "#F7F4EB"
+    },
+    "subtitleFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "subtitleFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "subtitleColor": {
+      "type": "string",
+      "default": ""
+    },
+    "cardTitleFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "cardTitleFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "cardTitleColor": {
+      "type": "string",
+      "default": ""
+    },
+    "priceFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "priceFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "priceColor": {
+      "type": "string",
+      "default": ""
+    },
+    "noteTitle": {
+      "type": "string",
+      "default": "Minishoots"
+    },
+    "noteLinkText": {
+      "type": "string",
+      "default": "Volg Studio Smile op Instagram"
+    },
+    "noteLinkUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "showBookButton": {
+      "type": "boolean",
+      "default": true
     }
   },
   "sg/package-detail": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#F7F4EB"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "packageName": {
       "type": "string",
@@ -777,11 +935,11 @@
   "sg/blog-archive": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#F7F4EB"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "eyebrow": {
       "type": "string",
@@ -823,11 +981,11 @@
   "sg/footer": {
     "backgroundColor": {
       "type": "string",
-      "default": "#1a1612"
+      "default": "#4A5844"
     },
     "textColor": {
       "type": "string",
-      "default": "#e8e0d5"
+      "default": "#F7F4EB"
     },
     "studioName": {
       "type": "string",
@@ -948,11 +1106,11 @@
   "sg/blog-post": {
     "backgroundColor": {
       "type": "string",
-      "default": "#F2E9DE"
+      "default": "#F7F4EB"
     },
     "textColor": {
       "type": "string",
-      "default": "#000000"
+      "default": "#4A5844"
     },
     "backUrl": {
       "type": "string",
@@ -1040,6 +1198,276 @@
     "relatedReadText": {
       "type": "string",
       "default": "Lees artikel →"
+    }
+  },
+  "sg/hero-carousel": {
+    "images": {
+      "type": "array",
+      "default": []
+    },
+    "slidesPerView": {
+      "type": "number",
+      "default": 2
+    },
+    "height": {
+      "type": "string",
+      "default": "tall"
+    },
+    "interval": {
+      "type": "number",
+      "default": 5
+    },
+    "overlay": {
+      "type": "number",
+      "default": 10
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "subtext": {
+      "type": "string",
+      "default": ""
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "subtextFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "subtextFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "subtextColor": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "buttonPosition": {
+      "type": "string",
+      "default": "center"
+    },
+    "buttonShape": {
+      "type": "string",
+      "default": "pill"
+    },
+    "button1Text": {
+      "type": "string",
+      "default": "Plan je shoot"
+    },
+    "button1Action": {
+      "type": "string",
+      "default": "booking"
+    },
+    "button1Url": {
+      "type": "string",
+      "default": ""
+    },
+    "button1Bg": {
+      "type": "string",
+      "default": "#F7F4EB"
+    },
+    "button1Fg": {
+      "type": "string",
+      "default": "#4A5844"
+    },
+    "button2Text": {
+      "type": "string",
+      "default": "Bekijk portfolio"
+    },
+    "button2Action": {
+      "type": "string",
+      "default": "url"
+    },
+    "button2Url": {
+      "type": "string",
+      "default": "/portfolio/"
+    },
+    "button2Bg": {
+      "type": "string",
+      "default": "#4A5844"
+    },
+    "button2Fg": {
+      "type": "string",
+      "default": "#F7F4EB"
+    }
+  },
+  "sg/intro": {
+    "anchorId": {
+      "type": "string",
+      "default": "over"
+    },
+    "backgroundColor": {
+      "type": "string",
+      "default": "#ECE5D3"
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#4A5844"
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#8FA4A6"
+    },
+    "backgroundEffect": {
+      "type": "string",
+      "default": "leaves"
+    },
+    "backgroundImageId": {
+      "type": "number"
+    },
+    "backgroundImageUrl": {
+      "type": "string"
+    },
+    "effectStrength": {
+      "type": "number",
+      "default": 22
+    },
+    "title": {
+      "type": "string",
+      "default": "Jouw momenten, in herinnering vastgelegd"
+    },
+    "titleRotation": {
+      "type": "number",
+      "default": -4
+    },
+    "titleColor": {
+      "type": "string",
+      "default": ""
+    },
+    "fontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "fontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "Zwangerschap · newborn · sitter\nCakesmash & gezin"
+    },
+    "subtitleFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "subtitleFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "subtitleColor": {
+      "type": "string",
+      "default": ""
+    },
+    "body": {
+      "type": "string",
+      "default": "<p>Ik ben Jaimy, de fotografe achter Studio Smile. Kinderen worden zó snel groot. Dat ervaar ik zelf ook als moeder van een tweeling. Daarom vind ik het zo mooi om die fase nu vast te leggen: de kleine handjes, de gekke snoetjes en die ene lach die alleen van jou is.</p><p>Bij Studio Smile leg ik die waardevolle, pure momenten met alle liefde voor je vast. Zodat je ze voor altijd kunt vasthouden en je herinneringen opnieuw beleven. En eerlijk? Daar krijg ik zelf elke keer weer een big smile van.</p><p>Van zwangerschap tot complete gezinsshoot: in mijn knusse zolderstudio in Almere creëren we een ontspannen sfeer waarin jullie je direct thuis voelen. Geen stijve houdingen en zeker geen “alles moet”. Rennen, knuffelen, proeven, lachen en gewoon jullie zelf zijn.</p>"
+    },
+    "bodyFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "bodyFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "bodyColor": {
+      "type": "string",
+      "default": ""
+    },
+    "quote": {
+      "type": "string",
+      "default": ""
+    },
+    "quoteFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "quoteFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "quoteColor": {
+      "type": "string",
+      "default": ""
+    },
+    "signature": {
+      "type": "string",
+      "default": "Liefs, Jaimy"
+    },
+    "signatureFontFamily": {
+      "type": "string",
+      "default": ""
+    },
+    "signatureFontSize": {
+      "type": "number",
+      "default": 0
+    },
+    "signatureColor": {
+      "type": "string",
+      "default": ""
+    },
+    "textAlign": {
+      "type": "string",
+      "default": "left"
+    },
+    "imagePosition": {
+      "type": "string",
+      "default": "right"
+    },
+    "imageShape": {
+      "type": "string",
+      "default": "arch"
+    },
+    "imageId": {
+      "type": "number"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "image2Id": {
+      "type": "number"
+    },
+    "image2Url": {
+      "type": "string"
+    },
+    "imageLabel": {
+      "type": "string",
+      "default": ""
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Bekijk mijn aanbod"
+    },
+    "buttonAction": {
+      "type": "string",
+      "default": "url"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "/#aanbod"
+    },
+    "animate": {
+      "type": "boolean",
+      "default": true
     }
   }
 }

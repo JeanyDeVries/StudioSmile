@@ -1,7 +1,7 @@
 @php
   /* ── Colors ──────────────────────────────────────────────────── */
-  $bg = $attributes->backgroundColor ?? '#1a1612';
-  $fg = $attributes->textColor       ?? '#e8e0d5';
+  $bg = $attributes->backgroundColor ?? '#4A5844';
+  $fg = $attributes->textColor       ?? '#F7F4EB';
 
   /* ── Studio identity ──────────────────────────────────────────── */
   $studioName   = $attributes->studioName   ?? 'Studio';

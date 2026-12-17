@@ -35,6 +35,7 @@ phpunit.xml
 
 # WP-CLI
 wp-cli.local.yml
+deploy/
 
 # Database dumps
 *.sql

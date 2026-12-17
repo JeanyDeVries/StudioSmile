@@ -14,8 +14,8 @@
   large in a lightbox.
 --}}
 @php
-  $bg        = $attributes->backgroundColor ?? '#F2E9DE';
-  $fg        = $attributes->textColor       ?? '#000000';
+  $bg        = $attributes->backgroundColor ?? '#F7F4EB';
+  $fg        = $attributes->textColor       ?? '#4A5844';
   $heading   = $attributes->heading ?? 'Een kijkje in onze shoots';
   $intro     = $attributes->intro   ?? 'Elke sessie krijgt haar eigen verhaal. Hieronder een paar foto’s uit elke serie — klik op de stapel om alles te bekijken.';
   $maxPreview = max(1, min(3, intval($attributes->maxPreview ?? 3)));

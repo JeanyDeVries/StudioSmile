@@ -1,106 +1,104 @@
 @php
-  $bg = $attributes->backgroundColor ?? '#F2E9DE';
-  $fg = $attributes->textColor       ?? '#000000';
-  $packages = $attributes->packages ?? [
-    ['name' => 'Newborn shoot', 'sub' => '0 – 2 weken', 'price' => '€ 295', 'includes' => 'Thuis of in studio · 1,5 uur · 15+ bewerkte foto\'s', 'url' => '/newborn-shoot'],
-    ['name' => 'Baby & sitter', 'sub' => '3 – 12 maanden', 'price' => '€ 245', 'includes' => 'Studio · 1 uur · 12+ bewerkte foto\'s', 'url' => '/baby-sitter'],
-    ['name' => 'Gezinsshoot', 'sub' => 'Alle leeftijden', 'price' => '€ 275', 'includes' => 'Buiten of thuis · 1,5 uur · 15+ bewerkte foto\'s', 'url' => '/gezinsshoot'],
-    ['name' => 'Mini shoot', 'sub' => 'Snel & intiem', 'price' => '€ 149', 'includes' => 'Studio · 30 min · 6 bewerkte foto\'s', 'url' => '/mini-shoot'],
-  ];
+  $a = $attributes;
+  $bg       = $a->backgroundColor ?: '#F7F4EB';
+  $fg       = $a->textColor       ?: '#4A5844';
+  $cardBg   = $a->cardColor       ?: '#FDFCF8';
+  $tagBg    = $a->tagColor        ?: '#ECE5D3';
+  $btnBg    = $a->buttonColor     ?: '#4A5844';
+  $btnFg    = $a->buttonTextColor ?: '#F7F4EB';
+  $anchor   = sanitize_title($a->anchorId ?? 'aanbod');
+  $packages = array_values((array) ($a->packages ?? []));
+  $btnLabel = trim((string) ($a->moreInfoText ?? '')) ?: 'Meer info';
+  $bookLabel = trim((string) ($a->bookText ?? '')) ?: 'Plan deze shoot';
+  $showBook = (bool) ($a->showBookButton ?? true);
+  $cols     = max(2, min(4, (int) ($a->columns ?? 0) ?: (count($packages) % 3 === 0 ? 3 : 4)));
+
+  // "Includes" is one item per line. Older content used "·" on one line.
+  $includes = function ($text) {
+    $text = (string) $text;
+    $parts = preg_split(strpos($text, "\n") !== false ? '/\r?\n/' : '/\s+·\s+/u', $text);
+    return array_values(array_filter(array_map('trim', $parts), 'strlen'));
+  };
 @endphp
-<section id="tarieven" class="section prices-section {{ $attributes->className ?? '' }}" style="background-color: {{ $bg }}; color: {{ $fg }};">
+<section @if($anchor) id="{{ $anchor }}" @endif class="section prices-section {{ $a->className ?? '' }}"
+  style="background-color: {{ $bg }}; color: {{ $fg }}; --card-bg: {{ $cardBg }}; --tag-bg: {{ $tagBg }}; --pkg-btn-bg: {{ $btnBg }}; --pkg-btn-fg: {{ $btnFg }}; --cols: {{ $cols }};">
   <div class="shell">
-  <div class="section-head reveal">
-    <h2 class="section-title h-1" style="{{ \App\sg_typography_style($attributes) }}">{!! $attributes->heading ?? 'Onze <span class="italic">tarieven</span>' !!}</h2>
-    <div class="eyebrow">{{ $attributes->eyebrow ?? 'Wat het kost' }}</div>
-  </div>
-
-  <div class="prices-grid reveal">
-    @foreach($packages as $i => $pkg)
-      @php $cardUrl = !empty($pkg['url']) ? $pkg['url'] : null; @endphp
-      @if($cardUrl)
-      <a
-        class="price-card price-card--link"
-        href="{{ $cardUrl }}"
-        style="color: {{ $fg }}; text-decoration: none;"
-        aria-label="Meer info over {{ $pkg['name'] }}"
-      >
-      @else
-      <button
-        type="button"
-        class="price-card price-card--link"
-        style="color: {{ $fg }};"
-        onclick="document.dispatchEvent(new CustomEvent('openBookingModal'))"
-        aria-label="Plan een {{ $pkg['name'] }}"
-      >
+    <header class="prices-head reveal">
+      <h2 class="prices-title h-1" style="{{ \App\sg_typography_style($a) }}">{!! $a->heading ?? 'Jouw ervaring' !!}</h2>
+      @if(!empty($a->eyebrow))
+        <p class="prices-subtitle" style="{{ \App\sg_typography_style($a, 'subtitle') }}">{{ $a->eyebrow }}</p>
       @endif
-        <div class="price-card-top">
-          <div class="price-card-name h-3">{{ $pkg['name'] }}</div>
-          <div class="price-card-sub eyebrow">{{ $pkg['sub'] }}</div>
-        </div>
-        <div class="price-card-amount">{{ $pkg['price'] }}</div>
-        <div class="price-card-includes">{{ $pkg['includes'] }}</div>
-        <div class="price-card-cta">
-          <span class="btn-link">{{ $cardUrl ? ($attributes->moreInfoText ?? 'Meer info →') : ($attributes->bookText ?? 'Plan deze shoot →') }}</span>
-        </div>
-      @if($cardUrl)
-      </a>
-      @else
-      </button>
-      @endif
-    @endforeach
-  </div>
+    </header>
 
-  @if(!empty($attributes->note))
-    <p class="prices-note reveal">{{ $attributes->note }}</p>
-  @else
-    <p class="prices-note reveal">Bij elke shoot krijg je een online galerij, en je kunt de foto’s twee weken downloaden. Woon je verder dan 15 km weg? Dan spreken we vooraf reiskosten af.</p>
-  @endif
+    <div class="prices-grid reveal">
+      @foreach($packages as $pkg)
+        @php
+          $url   = $pkg['url'] ?? '';
+          $label = trim((string) ($pkg['buttonText'] ?? '')) ?: $btnLabel;
+          $items = $includes($pkg['includes'] ?? '');
+          $hasImg = !empty($pkg['imageId']) || !empty($pkg['imageUrl']);
+        @endphp
+        <article class="pkg-card">
+          @if(!empty($pkg['sub']))
+            <span class="pkg-tag">{{ $pkg['sub'] }}</span>
+          @endif
+
+          <h3 class="pkg-name" style="{{ \App\sg_typography_style($a, 'cardTitle') }}">{{ $pkg['name'] ?? '' }}</h3>
+
+          @if($hasImg || \App\sg_show_image_placeholders())
+            <div class="pkg-photo">
+              @if(!empty($pkg['imageId']))
+                {!! wp_get_attachment_image((int) $pkg['imageId'], 'large', false, ['alt' => $pkg['name'] ?? '', 'loading' => 'lazy']) !!}
+              @elseif(!empty($pkg['imageUrl']))
+                <img src="{{ $pkg['imageUrl'] }}" alt="{{ $pkg['name'] ?? '' }}" loading="lazy" />
+              @else
+                <div class="ph" style="width:100%;height:100%;background:var(--clay);"></div>
+              @endif
+            </div>
+          @endif
+
+          @if(!empty($pkg['price']))
+            <div class="pkg-price" style="{{ \App\sg_typography_style($a, 'price') }}">
+              @if(!empty($pkg['pricePrefix']))<span class="pkg-price-prefix">{{ $pkg['pricePrefix'] }}</span>@endif
+              {{ $pkg['price'] }}
+            </div>
+          @endif
+
+          @if($items)
+            <ul class="pkg-includes">
+              @foreach($items as $item)
+                <li>{{ $item }}</li>
+              @endforeach
+            </ul>
+          @endif
+
+          <div class="pkg-cta">
+            @if($url)
+              <a class="pkg-btn {{ $showBook ? 'pkg-btn--outline' : '' }}" href="{{ $url }}" aria-label="{{ $label }}: {{ $pkg['name'] ?? '' }}">{{ $label }}</a>
+            @endif
+            @if($showBook || !$url)
+              <button type="button" class="pkg-btn"
+                      data-shoot="{{ $pkg['name'] ?? '' }}"
+                      onclick="document.dispatchEvent(new CustomEvent('openBookingModal', { detail: { type: this.dataset.shoot } }))"
+                      aria-label="{{ $bookLabel }}: {{ $pkg['name'] ?? '' }}">{{ $bookLabel }}</button>
+            @endif
+          </div>
+        </article>
+      @endforeach
+    </div>
+
+    @if(!empty($a->noteTitle) || !empty($a->note))
+      <aside class="prices-note-box reveal">
+        @if(!empty($a->noteTitle))
+          <p class="prices-note-title">{{ $a->noteTitle }}</p>
+        @endif
+        @if(!empty($a->note))
+          <p class="prices-note">{{ $a->note }}</p>
+        @endif
+        @if(!empty($a->noteLinkText) && !empty($a->noteLinkUrl))
+          <a class="btn-link" href="{{ $a->noteLinkUrl }}" target="_blank" rel="noopener">{{ $a->noteLinkText }}</a>
+        @endif
+      </aside>
+    @endif
   </div>
 </section>
-
-{{--
-  Package names shrink to fit on one line instead of wrapping (which
-  would push the ruled line under the title down with it).
---}}
-<script>
-(function () {
-  function fitText(el) {
-    if (!el.dataset.baseFontSize) {
-      el.dataset.baseFontSize = parseFloat(getComputedStyle(el).fontSize);
-      // The box's height at full size — locked in below so the ruled
-      // line underneath never moves, however much the text shrinks.
-      el.dataset.baseLineHeight = parseFloat(getComputedStyle(el).lineHeight);
-    }
-    var base = parseFloat(el.dataset.baseFontSize);
-    var min  = base * 0.55;
-    var size = base;
-
-    el.style.fontSize = size + 'px';
-    while (el.scrollWidth > el.clientWidth && size > min) {
-      size -= 1;
-      el.style.fontSize = size + 'px';
-    }
-
-    var boxHeight = el.dataset.baseLineHeight + 'px';
-    el.style.height = boxHeight;
-    el.style.lineHeight = boxHeight;
-  }
-
-  function fitAll(section) {
-    section.querySelectorAll('.price-card-name').forEach(fitText);
-  }
-
-  document.querySelectorAll('.prices-section').forEach(function (section) {
-    fitAll(section);
-
-    if (window.ResizeObserver) {
-      var ro = new ResizeObserver(function () { fitAll(section); });
-      section.querySelectorAll('.price-card').forEach(function (card) { ro.observe(card); });
-    } else {
-      window.addEventListener('resize', function () { fitAll(section); });
-    }
-  });
-})();
-</script>
-

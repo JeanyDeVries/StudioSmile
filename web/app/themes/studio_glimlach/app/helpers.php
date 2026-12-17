@@ -39,6 +39,14 @@ function sg_typography_style($attributes, string $prefix = ''): string
     if ($fontSize) {
         $fontSize = intval($fontSize);
 
+        // Body-sized text (quotes, signatures, paragraphs) keeps its size:
+        // shrinking it like a heading made e.g. 16px text 9px on a phone.
+        if ($fontSize < 28) {
+            $style .= "font-size:{$fontSize}px;";
+            $fontSize = 0;
+        }
+    }
+    if ($fontSize) {
         // A custom size is still meant to be a *responsive* heading, not a
         // fixed pixel value — otherwise it stops shrinking on mobile while
         // every other (unmodified) heading keeps shrinking, so a size that

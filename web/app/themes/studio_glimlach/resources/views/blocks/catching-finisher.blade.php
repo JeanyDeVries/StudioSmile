@@ -1,6 +1,6 @@
 @php
-  $bg      = $attributes->backgroundColor ?? '#F2E9DE';
-  $fg      = $attributes->textColor       ?? '#000000';
+  $bg      = $attributes->backgroundColor ?? '#F7F4EB';
+  $fg      = $attributes->textColor       ?? '#4A5844';
   $eyebrow = $attributes->eyebrow         ?? 'Jouw shoot';
   $subtext = $attributes->subtext         ?? 'Stuur ons je voorkeursdata, dan bellen we even om alles door te spreken.';
   $btnText = $attributes->buttonText      ?? 'Plan je shoot';
