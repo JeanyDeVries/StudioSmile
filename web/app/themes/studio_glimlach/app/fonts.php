@@ -38,10 +38,18 @@ const SG_FONT_FALLBACKS = [
 function sg_builtin_fonts(): array
 {
     return [
-        'serif'  => ['Serif (Cormorant Garamond)', 'var(--serif)'],
-        'script' => ['Schrijfschrift (Petit Formal Script)', 'var(--script)'],
-        'sans'   => ['Sans-serif (Inter)', 'var(--sans)'],
-        'mono'   => ['Mono (JetBrains Mono)', 'var(--mono)'],
+        // Studio Smile: Great Vibes for titles, Montserrat for text.
+        'script'    => ['Great Vibes (titels, handschrift)', 'var(--script)'],
+        'sans'      => ['Montserrat (tekst)', 'var(--sans)'],
+        // Older keys stay valid for content saved before the restyle;
+        // both are Montserrat now, so they're hidden from the dropdown.
+        'serif'     => ['Montserrat licht', 'var(--serif)', true],
+        'mono'      => ['Montserrat labels', 'var(--mono)', true],
+        // The previous theme fonts are still self-hosted, so they stay
+        // available as extra choices.
+        'cormorant' => ['Cormorant Garamond (klassiek serif)', '"Cormorant Garamond", Georgia, serif'],
+        'petit'     => ['Petit Formal Script (sierlijk)', '"Petit Formal Script", cursive'],
+        'inter'     => ['Inter (strak)', '"Inter", sans-serif'],
     ];
 }
 
@@ -81,8 +89,11 @@ function sg_font_family_map(): array
 function sg_font_options(): array
 {
     $options = [['label' => 'Standaard', 'value' => '']];
-    foreach (sg_builtin_fonts() as $key => [$label]) {
-        $options[] = ['label' => $label, 'value' => $key];
+    foreach (sg_builtin_fonts() as $key => $font) {
+        if (!empty($font[2])) {
+            continue; // hidden legacy key
+        }
+        $options[] = ['label' => $font[0], 'value' => $key];
     }
     $seen = [];
     foreach (sg_custom_fonts() as $font) {
@@ -493,8 +504,9 @@ function sg_render_fonts_page(): void
         <h2><?php esc_html_e('Standaard lettertypen van het thema', 'sage'); ?></h2>
         <p class="description"><?php esc_html_e('Deze zijn altijd beschikbaar en kun je hier niet verwijderen.', 'sage'); ?></p>
         <ul>
-          <?php foreach (sg_builtin_fonts() as [$label, $css]): ?>
-            <li style="font-family: <?php echo esc_attr(str_replace(['var(--serif)', 'var(--script)', 'var(--sans)', 'var(--mono)'], ["'Cormorant Garamond', serif", "'Petit Formal Script', cursive", "'Inter', sans-serif", "'JetBrains Mono', monospace"], $css)); ?>; font-size:18px;"><?php echo esc_html($label); ?></li>
+          <?php foreach (sg_builtin_fonts() as $font): ?>
+            <?php if (!empty($font[2])) continue; ?>
+            <li style="font-family: <?php echo esc_attr(str_replace(['var(--script)', 'var(--sans)'], ["'Great Vibes', cursive", "'Montserrat', sans-serif"], $font[1])); ?>; font-size:18px;"><?php echo esc_html($font[0]); ?></li>
           <?php endforeach; ?>
         </ul>
 

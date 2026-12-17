@@ -1,6 +1,6 @@
 @php
-  $bg      = $attributes->backgroundColor ?? '#F2E9DE';
-  $fg      = $attributes->textColor       ?? '#000000';
+  $bg      = $attributes->backgroundColor ?? '#F7F4EB';
+  $fg      = $attributes->textColor       ?? '#4A5844';
   // Fallbacks mirror the editor defaults: values equal to a JS default are
   // never serialized, so they'd otherwise disappear on the front end.
   $name    = $attributes->packageName ?? 'Newborn shoot';

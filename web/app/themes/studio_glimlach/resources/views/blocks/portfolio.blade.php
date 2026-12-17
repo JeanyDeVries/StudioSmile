@@ -1,8 +1,8 @@
 @php
-  $bg = $attributes->backgroundColor ?? '#F2E9DE';
-  $fg = $attributes->textColor       ?? '#000000';
+  $bg = $attributes->backgroundColor ?? '#FDFCF8';
+  $fg = $attributes->textColor       ?? '#4A5844';
 @endphp
-<section id="portfolio" class="section {{ $attributes->className ?? '' }}" style="background-color: {{ $bg }}; color: {{ $fg }}; padding-top: 0;">
+<section id="portfolio" class="section {{ $attributes->className ?? '' }}" style="background-color: {{ $bg }}; color: {{ $fg }};">
   <div class="shell">
   <div class="section-head reveal">
     <h2 class="section-title h-1" style="{{ \App\sg_typography_style($attributes) }}">{!! $attributes->heading ?? 'Recent <span class="italic" style="font-weight: 300;">werk</span>' !!}</h2>
@@ -38,7 +38,7 @@
   // Gutenberg doesn't serialize attributes that equal their JS default, so an
   // untouched (or re-typed default) quote arrives here unset — fall back to the
   // same default. An explicitly emptied field is saved as "" and hides the quote.
-  $quote = $attributes->quote ?? 'een glimlach zegt alles';
+  $quote = $attributes->quote ?? 'een smile zegt alles';
 @endphp
 @if($quote !== '')
 <div class="divider-script reveal" style="{{ \App\sg_typography_style($attributes, 'quote') }}">{{ $quote }}</div>

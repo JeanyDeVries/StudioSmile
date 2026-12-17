@@ -66,8 +66,15 @@ final class Mailer
         return self::send([$to], 'Testmail van ' . self::siteName(), 'test', []);
     }
 
+    /** A preferred date ("2027-03-14" → "zondag 14 maart 2027") or month ("2027-03" → "maart 2027"). */
     public static function formatDate(string $date): string
     {
+        if (preg_match('/^\d{4}-\d{2}$/', $date)) {
+            $month = \DateTimeImmutable::createFromFormat('!Y-m-d', $date . '-01', wp_timezone());
+
+            return $month ? wp_date('F Y', $month->getTimestamp()) : $date;
+        }
+
         $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $date, wp_timezone());
 
         return $parsed ? wp_date('l j F Y', $parsed->getTimestamp()) : $date;

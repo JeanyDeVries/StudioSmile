@@ -42,9 +42,15 @@ function sg_block_defaults(string $block): array
 function sg_nav_schema(): array
 {
     return [
+        'Indeling' => [
+            'layout' => ['type' => 'select', 'label' => 'Indeling', 'default' => 'center', 'options' => [
+                'center' => 'Logo in het midden, links en rechts menu-items',
+                'left'   => 'Logo links, menu rechts',
+            ], 'help' => 'Bij "logo in het midden" kies je per menu-item of het links of rechts van het logo staat.'],
+        ],
         'Logo' => [
-            'logoId'     => ['type' => 'image', 'label' => 'Logo'],
-            'logoHeight' => ['type' => 'number', 'label' => 'Hoogte logo (px)', 'default' => 72, 'min' => 24, 'max' => 160],
+            'logoId'     => ['type' => 'image', 'label' => 'Logo', 'help' => 'Leeg = het Studio Smile-logo van het thema.'],
+            'logoHeight' => ['type' => 'number', 'label' => 'Hoogte logo (px)', 'default' => 96, 'min' => 24, 'max' => 200],
             'fontFamily' => ['type' => 'font', 'label' => 'Lettertype tekstlogo', 'help' => 'Alleen gebruikt als er geen logo-afbeelding is: dan staat de sitenaam er als tekst.'],
             'fontSize'   => ['type' => 'number', 'label' => 'Lettergrootte tekstlogo (px)', 'help' => 'Leeg = standaard.'],
         ],
@@ -56,6 +62,7 @@ function sg_nav_schema(): array
             'navItems'       => ['type' => 'repeater', 'label' => 'Links', 'add' => 'Link toevoegen', 'fields' => [
                 'label'  => ['type' => 'text', 'label' => 'Tekst'],
                 'url'    => ['type' => 'url', 'label' => 'URL', 'placeholder' => '/portfolio/ of /#over'],
+                'side'   => ['type' => 'select', 'label' => 'Kant van het logo', 'options' => ['left' => 'Links', 'right' => 'Rechts']],
                 'newTab' => ['type' => 'checkbox', 'label' => 'Nieuw tabblad'],
             ]],
             'linkFontFamily' => ['type' => 'font', 'label' => 'Lettertype menu-items'],
@@ -65,6 +72,10 @@ function sg_nav_schema(): array
             'ctaText'      => ['type' => 'text', 'label' => 'Tekst'],
             'ctaIsBooking' => ['type' => 'checkbox', 'label' => 'Opent het boekingsformulier', 'help' => 'Uit = de knop gaat naar de URL hieronder.'],
             'ctaUrl'       => ['type' => 'url', 'label' => 'URL (als de knop niet het boekingsformulier opent)'],
+            'ctaStyle'     => ['type' => 'select', 'label' => 'Stijl', 'default' => 'outline', 'options' => [
+                'outline' => 'Omlijnd (kader)',
+                'solid'   => 'Gevuld',
+            ]],
         ],
     ];
 }

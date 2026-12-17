@@ -1,6 +1,6 @@
 @php
-  $bg = $attributes->backgroundColor ?? '#CDD4B2';
-  $fg = $attributes->textColor       ?? '#000000';
+  $bg = $attributes->backgroundColor ?? '#ECE5D3';
+  $fg = $attributes->textColor       ?? '#4A5844';
   $testimonials = new WP_Query([
     'post_type' => 'sg_testimonial',
     'posts_per_page' => 3,

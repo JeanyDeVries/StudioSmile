@@ -1,6 +1,6 @@
 @php
-  $bg = $attributes->backgroundColor ?? '#F2E9DE';
-  $fg = $attributes->textColor       ?? '#000000';
+  $bg = $attributes->backgroundColor ?? '#F7F4EB';
+  $fg = $attributes->textColor       ?? '#4A5844';
   $faqs = $attributes->faqs ?? [
     ['q' => 'Hoe lang duurt een fotoshoot?', 'a' => 'Meestal tussen de 60 en 90 minuten. We nemen de tijd, zodat niemand zich gehaast voelt.'],
     ['q' => 'Wat moeten we aantrekken?', 'a' => 'Rustige, effen kleuren werken het best, bijvoorbeeld beige, zand of zachtgroen. Liever geen grote prints of logo’s.']

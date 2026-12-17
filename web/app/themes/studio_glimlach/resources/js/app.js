@@ -10,9 +10,19 @@ document.addEventListener('DOMContentLoaded', () => {
       sgNav.classList.toggle('scrolled', window.scrollY > 8);
     };
 
+    // The nav is fixed; blocks that start right below it (hero carousel)
+    // read its unscrolled height from --nav-h.
+    const setNavHeight = () => {
+      if (window.scrollY <= 8) {
+        document.documentElement.style.setProperty('--nav-h', `${sgNav.offsetHeight}px`);
+      }
+    };
+
     updateNav();
+    setNavHeight();
     window.addEventListener('scroll', updateNav, { passive: true });
-    window.addEventListener('resize', updateNav);
+    window.addEventListener('resize', () => { updateNav(); setNavHeight(); });
+    window.addEventListener('load', setNavHeight);
 
     // Mobile hamburger toggle
     const toggle = document.getElementById('sg-nav-toggle');
@@ -32,6 +42,96 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
+
+  // Hero carousel (sg/hero-carousel): endless loop via cloned edge slides.
+  document.querySelectorAll('.hero-carousel').forEach((root) => {
+    const track = root.querySelector('.hc-track');
+    const originals = Array.from(track.children);
+    const n = originals.length;
+    const dotsWrap = root.querySelector('.hc-dots');
+    const interval = (parseInt(root.dataset.interval, 10) || 0) * 1000;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let perView = 1;
+    let index = 0;
+    let timer = null;
+
+    const readPerView = () => Math.max(1, parseInt(getComputedStyle(root).getPropertyValue('--per-view'), 10) || 1);
+
+    const setPos = (animate) => {
+      track.style.transition = animate ? '' : 'none';
+      track.style.transform = `translateX(${-index * (100 / perView)}%)`;
+      if (!animate) void track.offsetWidth; // flush, so the next move animates again
+      if (dotsWrap) {
+        const active = ((index - perView) % n + n) % n;
+        dotsWrap.querySelectorAll('button').forEach((d, i) => d.setAttribute('aria-selected', String(i === active)));
+      }
+    };
+
+    const build = () => {
+      perView = readPerView();
+      track.querySelectorAll('.hc-clone').forEach((c) => c.remove());
+      const canMove = n > perView;
+      root.classList.toggle('hc-static', !canMove);
+      if (!canMove) { index = 0; track.style.transform = ''; return; }
+      originals.slice(-perView).forEach((s) => {
+        const c = s.cloneNode(true); c.classList.add('hc-clone'); c.setAttribute('aria-hidden', 'true'); track.prepend(c);
+      });
+      originals.slice(0, perView).forEach((s) => {
+        const c = s.cloneNode(true); c.classList.add('hc-clone'); c.setAttribute('aria-hidden', 'true'); track.append(c);
+      });
+      index = perView;
+      setPos(false);
+    };
+
+    const go = (to) => {
+      if (n <= perView) return;
+      index = to;
+      setPos(true);
+    };
+    const next = () => go(index + 1);
+    const prev = () => go(index - 1);
+
+    track.addEventListener('transitionend', (e) => {
+      if (e.target !== track) return;
+      if (index >= n + perView) { index -= n; setPos(false); }
+      if (index < perView) { index += n; setPos(false); }
+    });
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = originals.map((_, i) =>
+        `<button type="button" role="tab" aria-label="Foto ${i + 1}" aria-selected="false"></button>`).join('');
+      dotsWrap.querySelectorAll('button').forEach((d, i) => d.addEventListener('click', () => { go(i + perView); restart(); }));
+    }
+    root.querySelector('.hc-arrow--next')?.addEventListener('click', () => { next(); restart(); });
+    root.querySelector('.hc-arrow--prev')?.addEventListener('click', () => { prev(); restart(); });
+
+    // Swipe
+    let startX = null;
+    root.addEventListener('pointerdown', (e) => { if (!e.target.closest('a, button')) startX = e.clientX; });
+    root.addEventListener('pointerup', (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 40) { (dx < 0 ? next : prev)(); restart(); }
+    });
+
+    // Autoplay: pauses on hover / keyboard focus / hidden tab, off for reduced motion.
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { if (interval && !reduceMotion && !timer) timer = setInterval(next, interval); };
+    function restart() { stop(); start(); }
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+    build();
+    start();
+    let lastPerView = perView;
+    window.addEventListener('resize', () => {
+      if (readPerView() !== lastPerView) { build(); lastPerView = perView; }
+    });
+  });
 
   // 2. Opening scroll arrow
   const scrollArrow = document.getElementById('opening-scroll-btn');
@@ -114,13 +214,13 @@ document.addEventListener('DOMContentLoaded', () => {
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     })[c]);
 
-    const emptyData = () => ({ type: '', dates: ['', '', ''], name: '', email: '', phone: '', discountCode: '', note: '' });
+    const emptyData = () => ({ type: '', month: '', name: '', email: '', phone: '', discountCode: '', note: '' });
     let step = 1;
     let data = emptyData();
     let error = '';
 
     const canNext = () => step === 1
-      ? Boolean(data.type) && data.dates.filter(Boolean).length >= 3
+      ? Boolean(data.type) && Boolean(data.month)
       : Boolean(data.name.trim()) && /^\S+@\S+\.\S+$/.test(data.email.trim());
 
     const syncNextButton = () => {
@@ -128,7 +228,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (nextBtn) nextBtn.disabled = !canNext();
     };
 
-    const today = new Date().toISOString().slice(0, 10);
+    // The next twelve months, starting with this one: [{ value: '2027-03', month: 'maart', year: 2027 }]
+    const upcomingMonths = () => {
+      const now = new Date();
+      const name = new Intl.DateTimeFormat('nl-NL', { month: 'long' });
+      return Array.from({ length: 12 }, (_, i) => {
+        const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+        return { value: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, month: name.format(d), year: d.getFullYear() };
+      });
+    };
+    const monthLabel = (value) => {
+      const m = upcomingMonths().find(x => x.value === value);
+      return m ? `${m.month} ${m.year}` : value;
+    };
 
     const renderBookingForm = () => {
       if (!appDiv) return;
@@ -141,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="script">Dankjewel!</span>
             <h2 class="h-2" style="margin-top: 20px;">We nemen snel contact op</h2>
             <p class="body" style="margin-top: 16px; max-width: 380px; margin-left: auto; margin-right: auto;">
-              Je verzoek voor een <strong>${typeLabel}</strong> is binnen. Je voorkeursdatums: <strong>${esc(data.dates.filter(Boolean).join(', '))}</strong>. ${esc(successMsg)}
+              Je verzoek voor een <strong>${typeLabel}</strong> is binnen. Je voorkeursmaand: <strong>${esc(monthLabel(data.month))}</strong>. ${esc(successMsg)}
             </p>
             <button class="btn" style="margin-top: 32px;" data-close>Sluiten</button>
           </div>
@@ -157,12 +269,12 @@ document.addEventListener('DOMContentLoaded', () => {
         </button>
       `).join('');
 
-      const dateRow = (i) => `
-        <div class="date-row">
-          <label class="date-row-label" for="st-date-${i}">${i + 1}e</label>
-          <input type="date" id="st-date-${i}" min="${today}" value="${esc(data.dates[i])}" />
-        </div>
-      `;
+      const thisYear = new Date().getFullYear();
+      const monthsHtml = upcomingMonths().map(m => `
+        <button type="button" class="month-option ${data.month === m.value ? 'selected' : ''}" data-month="${m.value}" aria-pressed="${data.month === m.value}">
+          ${esc(m.month)}${m.year !== thisYear ? `<small>${m.year}</small>` : ''}
+        </button>
+      `).join('');
 
       const step1Html = `
         <div class="form-row">
@@ -170,8 +282,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="shoot-types">${typesHtml}</div>
         </div>
         <div class="form-row">
-          <label>Drie voorkeursdatums</label>
-          <div class="date-rows">${[0, 1, 2].map(dateRow).join('')}</div>
+          <label id="st-month-label">Voorkeursmaand</label>
+          <div class="month-options" role="group" aria-labelledby="st-month-label">${monthsHtml}</div>
         </div>
       `;
 
@@ -201,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
       appDiv.innerHTML = `
         <div class="eyebrow" style="margin-bottom: 12px;">Stap ${step} van 2</div>
         <h2 class="h-2" id="booking-title">Plan je <span class="script" style="color: var(--terracotta);">shoot</span></h2>
-        <p class="modal-sub">Kies je shoot, geef drie voorkeuren door en dan neem ik zo snel als mogelijk contact op!</p>
+        <p class="modal-sub">Kies je shoot en je voorkeursmaand, dan neem ik zo snel mogelijk contact met je op om een datum te plannen!</p>
         <div>${step === 1 ? step1Html : step2Html}</div>
         ${error ? `<p class="booking-error" role="alert">${esc(error)}</p>` : ''}
         <div class="booking-actions">
@@ -223,9 +335,14 @@ document.addEventListener('DOMContentLoaded', () => {
             syncNextButton();
           });
         });
-        [0, 1, 2].forEach(i => {
-          document.getElementById('st-date-' + i).addEventListener('input', (e) => {
-            data.dates[i] = e.target.value;
+        appDiv.querySelectorAll('.month-option').forEach(b => {
+          b.addEventListener('click', () => {
+            data.month = b.getAttribute('data-month');
+            appDiv.querySelectorAll('.month-option').forEach(other => {
+              const selected = other === b;
+              other.classList.toggle('selected', selected);
+              other.setAttribute('aria-pressed', String(selected));
+            });
             syncNextButton();
           });
         });
@@ -288,17 +405,31 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (e) { /* offline or unreachable — keep whatever we started with */ }
     };
 
-    const openModal = () => {
+    // A "Plan deze shoot" button can pass the shoot to preselect:
+    // new CustomEvent('openBookingModal', { detail: { type: 'Sittersessie' } })
+    const matchType = (wanted) => {
+      if (!wanted) return '';
+      const w = String(wanted).toLowerCase();
+      const t = shootTypes.find(s => s.id === w || String(s.label).toLowerCase() === w);
+      return t ? t.id : '';
+    };
+
+    const openModal = (e) => {
       if (!overlay) return;
       lastFocus = document.activeElement;
       step = 1;
       data = emptyData();
+      const wanted = e?.detail?.type || '';
+      data.type = matchType(wanted);
       error = '';
       renderBookingForm();
       overlay.style.display = 'flex';
       document.documentElement.classList.add('modal-open');
       overlay.querySelector('.shoot-type, input, button')?.focus();
-      refreshShootTypes();
+      refreshShootTypes().then(() => {
+        // The fresh list may hold the shoot the initial one didn't.
+        if (wanted && !data.type && step === 1) { data.type = matchType(wanted); renderBookingForm(); }
+      });
     };
 
     const closeModal = () => {
@@ -322,4 +453,162 @@ document.addEventListener('DOMContentLoaded', () => {
       overlay.addEventListener('click', closeModal);
     }
   }
+});
+
+// ── Studio Smile gallery: category filter ──────────────────────────────
+// Category cards toggle which photos are shown; "Alles" shows the starred
+// ones. The chosen category is kept in the URL hash (#newborn) so a link
+// can open the portfolio on one category.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.smg').forEach((section) => {
+    const grid = section.querySelector('[data-smg-grid]');
+    const filters = section.querySelectorAll('[data-smg-filters] [data-filter]');
+    if (!grid || !filters.length) return;
+
+    const items = [...grid.querySelectorAll('.smg-item')];
+    const browse = section.querySelector('[data-smg-browse]');
+    const current = section.querySelector('[data-smg-current]');
+    const slugs = new Set([...filters].map((b) => b.dataset.filter));
+    const nameOf = (slug) =>
+      section.querySelector(`[data-smg-filters] [data-filter="${slug}"] .smg-cat-name`)?.textContent.trim() || '';
+
+    const apply = (slug, { scroll = false, updateHash = true } = {}) => {
+      if (!slugs.has(slug)) slug = 'all';
+      items.forEach((item) => {
+        const show = slug === 'all' ? item.dataset.all === '1' : item.dataset.cat === slug;
+        // Restart the fade-in for photos that come back into view.
+        if (show && item.hidden) { item.style.animation = 'none'; void item.offsetWidth; item.style.animation = ''; }
+        item.hidden = !show;
+      });
+      filters.forEach((b) => {
+        const on = b.dataset.filter === slug;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (current) current.innerHTML = `<span>${nameOf(slug)}</span>`;
+      if (browse) {
+        browse.hidden = slug === 'all';
+        browse.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('is-active', b.dataset.filter === slug));
+      }
+      if (updateHash) {
+        history.replaceState(null, '', slug === 'all' ? location.pathname + location.search : `#${slug}`);
+      }
+      if (scroll) {
+        const top = section.querySelector('[data-smg-filters]').getBoundingClientRect().top + window.scrollY;
+        const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
+        window.scrollTo({ top: top - navH - 16, behavior: 'smooth' });
+      }
+    };
+
+    filters.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter)));
+    browse?.querySelectorAll('[data-filter]').forEach((b) =>
+      b.addEventListener('click', () => apply(b.dataset.filter, { scroll: true })));
+
+    const fromHash = decodeURIComponent(location.hash.slice(1));
+    apply(slugs.has(fromHash) ? fromHash : 'all', { updateHash: false });
+    window.addEventListener('hashchange', () => apply(decodeURIComponent(location.hash.slice(1)), { updateHash: false }));
+  });
+});
+
+// ── Lightbox ────────────────────────────────────────────────────────────
+// Any element with data-lb-src opens it; prev/next walk the visible
+// [data-lb-src] elements inside the same [data-lb-group].
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.querySelector('[data-lb-src]')) return;
+
+  const lb = document.createElement('div');
+  lb.className = 'sg-lb';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Foto vergroot');
+  lb.innerHTML = `
+    <figure class="sg-lb-figure"><img class="sg-lb-img" alt="" /></figure>
+    <div class="sg-lb-meta"><span class="sg-lb-caption"></span><span class="sg-lb-count"></span></div>
+    <button type="button" class="sg-lb-btn sg-lb-close" aria-label="Sluiten">&times;</button>
+    <button type="button" class="sg-lb-btn sg-lb-prev" aria-label="Vorige foto">&larr;</button>
+    <button type="button" class="sg-lb-btn sg-lb-next" aria-label="Volgende foto">&rarr;</button>`;
+  document.body.appendChild(lb);
+
+  const img = lb.querySelector('.sg-lb-img');
+  const caption = lb.querySelector('.sg-lb-caption');
+  const count = lb.querySelector('.sg-lb-count');
+  let list = [];
+  let index = 0;
+  let opener = null;
+  let loadId = 0;
+
+  const visible = (el) => el.offsetParent !== null || el.getClientRects().length > 0;
+
+  const show = (i) => {
+    index = (i + list.length) % list.length;
+    const el = list[index];
+    const alt = el.querySelector('img')?.getAttribute('alt') || el.dataset.lbCaption || '';
+    img.classList.add('is-loading');
+    const token = ++loadId;
+    const next = new Image();
+    next.onload = next.onerror = () => {
+      if (token !== loadId) return; // a later photo was asked for meanwhile
+      img.src = next.src;
+      img.alt = alt;
+      img.classList.remove('is-loading');
+    };
+    next.src = el.dataset.lbSrc;
+    caption.textContent = el.dataset.lbCaption || '';
+    count.textContent = `${index + 1} / ${list.length}`;
+    lb.classList.toggle('is-single', list.length < 2);
+    // Warm the neighbours so stepping through is instant.
+    [index - 1, index + 1].forEach((n) => {
+      const nb = list[(n + list.length) % list.length];
+      if (nb) new Image().src = nb.dataset.lbSrc;
+    });
+  };
+
+  const open = (el) => {
+    const group = el.closest('[data-lb-group]');
+    list = group ? [...group.querySelectorAll('[data-lb-src]')].filter(visible) : [el];
+    opener = el;
+    show(Math.max(0, list.indexOf(el)));
+    lb.classList.add('is-open');
+    document.body.classList.add('sg-lb-locked');
+    lb.querySelector('.sg-lb-close').focus();
+  };
+
+  const close = () => {
+    lb.classList.remove('is-open');
+    document.body.classList.remove('sg-lb-locked');
+    opener?.focus?.();
+  };
+
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest?.('[data-lb-src]');
+    if (el && el.dataset.lbSrc) { e.preventDefault(); open(el); }
+  });
+
+  lb.querySelector('.sg-lb-close').addEventListener('click', close);
+  lb.querySelector('.sg-lb-prev').addEventListener('click', () => show(index - 1));
+  lb.querySelector('.sg-lb-next').addEventListener('click', () => show(index + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('sg-lb-figure')) close(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(index - 1);
+    else if (e.key === 'ArrowRight') show(index + 1);
+    else if (e.key === 'Tab') {
+      // Keep focus inside the lightbox.
+      const btns = [...lb.querySelectorAll('button')].filter(visible);
+      const first = btns[0], last = btns[btns.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  let startX = null;
+  lb.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
 });

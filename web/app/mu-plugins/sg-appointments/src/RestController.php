@@ -66,13 +66,16 @@ final class RestController
         $phone = self::clean($params['phone'] ?? '', 50);
         $discountCode = self::clean($params['discountCode'] ?? '', 50);
         $message = mb_substr(sanitize_textarea_field((string) ($params['note'] ?? '')), 0, 5000);
-        $dates = self::validDates((array) ($params['dates'] ?? [$params['date'] ?? '']));
+        // The form asks for one preferred month ("2027-03"); it is stored in
+        // the same preferred_dates list that used to hold up to three dates.
+        $month = self::validMonth((string) ($params['month'] ?? ''));
+        $dates = $month !== '' ? [$month] : self::validDates((array) ($params['dates'] ?? [$params['date'] ?? '']));
 
         if ($type === '') {
             $errors['type'] = 'Kies een type shoot.';
         }
         if (! $dates) {
-            $errors['dates'] = 'Kies minimaal één geldige datum in de toekomst.';
+            $errors['month'] = 'Kies een voorkeursmaand.';
         }
         if ($name === '') {
             $errors['name'] = 'Vul je naam in.';
@@ -111,6 +114,19 @@ final class RestController
         }
 
         return array_slice(array_values($dates), 0, self::MAX_DATES);
+    }
+
+    /** "YYYY-MM", from this month up to two years ahead; '' otherwise. */
+    private static function validMonth(string $value): string
+    {
+        $value = trim($value);
+        if (! preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $value)) {
+            return '';
+        }
+        $thisMonth = wp_date('Y-m');
+        $limit = wp_date('Y-m', strtotime('+24 months'));
+
+        return ($value >= $thisMonth && $value <= $limit) ? $value : '';
     }
 
     public static function typeLabelFromId(string $id): string

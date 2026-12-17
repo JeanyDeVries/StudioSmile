@@ -1,6 +1,6 @@
 @php
-  $bg           = $attributes->backgroundColor ?? '#F2E9DE';
-  $fg           = $attributes->textColor       ?? '#000000';
+  $bg           = $attributes->backgroundColor ?? '#FDFCF8';
+  $fg           = $attributes->textColor       ?? '#4A5844';
   $eyebrow      = $attributes->eyebrow         ?? 'Blog';
   $heading      = $attributes->heading         ?? 'Uit ons dagboek';
   $blogUrl      = $attributes->blogUrl         ?? '/blog-overview/';
@@ -37,13 +37,12 @@
 <div class="shell">
 
   {{-- ── Section header ── --}}
-  <div class="section-head reveal">
+  <header class="bsp-head reveal">
     @if($eyebrow)
-      <div class="section-num">{{ $eyebrow }}</div>
+      <span class="eyebrow">{{ $eyebrow }}</span>
     @endif
-    <h2 class="section-title h-1" style="{{ \App\sg_typography_style($attributes) }}">{!! $heading !!}</h2>
-    <a href="{{ $blogUrl }}" class="btn-link">{{ $blogLabel }}</a>
-  </div>
+    <h2 class="bsp-title h-1" style="{{ \App\sg_typography_style($attributes) }}">{!! $heading !!}</h2>
+  </header>
 
   {{-- ── Cards grid ── --}}
   @if(!empty($items))
@@ -66,19 +65,25 @@
             @endif
           </div>
           <div class="bsp-card-body">
-            <div class="bsp-card-meta eyebrow">
-              @if($item['category']){{ $item['category'] }} · @endif{{ $item['date'] }}
+            <div class="bsp-card-meta">
+              @if($item['category'])<span class="bsp-card-cat">{{ $item['category'] }}</span>@endif
+              <span class="bsp-card-date">{{ $item['date'] }}</span>
             </div>
             <h3 class="bsp-card-title">{{ $item['title'] }}</h3>
             @if($item['excerpt'])
               <p class="bsp-card-excerpt">{{ $item['excerpt'] }}</p>
             @endif
-            <span class="bsp-card-link btn-link">{{ $attributes->readMoreText ?? 'Lees meer →' }}</span>
+            <span class="bsp-card-link">{{ $attributes->readMoreText ?? 'Lees verder' }}</span>
           </div>
         </a>
 
       @endforeach
     </div>
+    @if($blogLabel)
+      <div class="bsp-more reveal">
+        <a href="{{ $blogUrl }}" class="btn btn-frame">{{ $blogLabel }}</a>
+      </div>
+    @endif
   @else
     <p style="color: var(--mute); text-align: center; padding: 40px 0;">
       @if($folderSlug)

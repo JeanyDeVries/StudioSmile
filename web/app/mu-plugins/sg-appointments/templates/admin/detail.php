@@ -27,7 +27,7 @@ $deleteUrl = wp_nonce_url(admin_url('admin-post.php?action=sg_appointment_delete
                 <dt>Type shoot</dt>
                 <dd><?php echo esc_html($appointment->shoot_type); ?></dd>
 
-                <dt>Voorkeursdatums</dt>
+                <dt>Voorkeur</dt>
                 <dd>
                     <ol class="sg-dates">
                         <?php foreach ($appointment->preferred_dates as $date) : ?>
@@ -85,7 +85,7 @@ $deleteUrl = wp_nonce_url(admin_url('admin-post.php?action=sg_appointment_delete
                     <input type="date" id="sg-date" name="scheduled_date" value="<?php echo esc_attr($scheduledDate); ?>" list="sg-preferred">
                     <datalist id="sg-preferred">
                         <?php foreach ($appointment->preferred_dates as $date) : ?>
-                            <option value="<?php echo esc_attr($date); ?>"></option>
+                            <option value="<?php echo esc_attr(strlen($date) === 7 ? $date . '-01' : $date); ?>"></option>
                         <?php endforeach; ?>
                     </datalist>
                 </span>
@@ -96,9 +96,10 @@ $deleteUrl = wp_nonce_url(admin_url('admin-post.php?action=sg_appointment_delete
             </p>
             <?php if ($appointment->preferred_dates) : ?>
                 <p class="sg-muted sg-pick">
-                    Kies een voorkeursdatum:
+                    <?php echo count($appointment->preferred_dates) === 1 && strlen($appointment->preferred_dates[0]) === 7 ? 'Naar de voorkeursmaand:' : 'Kies een voorkeursdatum:'; ?>
                     <?php foreach ($appointment->preferred_dates as $date) : ?>
-                        <button type="button" class="button-link" data-sg-date="<?php echo esc_attr($date); ?>"><?php echo esc_html(wp_date('j M', strtotime($date . ' 12:00:00'))); ?></button>
+                        <?php $isMonth = strlen($date) === 7; ?>
+                        <button type="button" class="button-link" data-sg-date="<?php echo esc_attr($isMonth ? $date . '-01' : $date); ?>"><?php echo esc_html($isMonth ? Mailer::formatDate($date) : wp_date('j M', strtotime($date . ' 12:00:00'))); ?></button>
                     <?php endforeach; ?>
                 </p>
             <?php endif; ?>

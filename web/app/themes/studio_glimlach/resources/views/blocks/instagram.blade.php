@@ -1,6 +1,6 @@
 @php
-  $bg      = $attributes->backgroundColor ?? '#F2E9DE';
-  $fg      = $attributes->textColor       ?? '#000000';
+  $bg      = $attributes->backgroundColor ?? '#F7F4EB';
+  $fg      = $attributes->textColor       ?? '#4A5844';
   $eyebrow = $attributes->eyebrow         ?? 'Volg ons';
   $heading = $attributes->heading         ?? 'Kijk even mee';
   $tones   = ['clay', 'sage', 'warm', 'cream', 'muted', 'deep'];
