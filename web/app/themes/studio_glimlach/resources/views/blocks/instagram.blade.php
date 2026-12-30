@@ -29,16 +29,6 @@
       'icon'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>',
     ],
   ];
-
-  // Try to fetch live Instagram feed (cached for 24 h, returns [] when no token set)
-  $ig_token_set = !empty(get_option('sg_instagram_access_token', ''));
-  $ig_api_feed  = [];
-  if ($ig_token_set && function_exists('App\\RestApi\\sg_get_instagram_feed')) {
-    $result = \App\RestApi\sg_get_instagram_feed(12);
-    if (!is_wp_error($result)) {
-      $ig_api_feed = $result;
-    }
-  }
 @endphp
 
 @if(!empty($socials))
@@ -64,13 +54,8 @@
             $ctaText    = $social['ctaText']       ?? 'Volgen';
             $cols       = $imageCount;
 
-            // Use live API feed for Instagram cards when available
-            $using_api  = false;
-            $api_images = [];
-            if ($platform === 'instagram' && !empty($ig_api_feed) && $imageCount > 0) {
-              $api_images = array_slice($ig_api_feed, 0, $imageCount);
-              $using_api  = !empty($api_images);
-            }
+            // Newest posts once the account is connected (Instellingen → Social media).
+            $posts      = \App\sg_social_posts($platform, $imageCount);
           @endphp
           <div class="social-card">
 
@@ -96,15 +81,9 @@
               <div class="social-card-grid" style="grid-template-columns: repeat({{ $cols }}, 1fr);">
                 @for($i = 0; $i < $imageCount; $i++)
                   <div class="social-card-img">
-                    @if($using_api && isset($api_images[$i]))
-                      {{-- Live API image — links to the Instagram post --}}
-                      <a href="{{ $api_images[$i]['url'] }}" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;">
-                        <img
-                          src="{{ $api_images[$i]['image_url'] }}"
-                          alt="Instagram post"
-                          style="width:100%;height:100%;object-fit:cover;display:block;"
-                          loading="lazy"
-                        />
+                    @if(isset($posts[$i]))
+                      <a href="{{ $posts[$i]['url'] }}" target="_blank" rel="noopener">
+                        <img src="{{ $posts[$i]['image'] }}" alt="{{ $posts[$i]['alt'] }}" loading="lazy" />
                       </a>
                     @elseif(isset($images[$i]) && !empty($images[$i]['id']))
                       {{-- Manually uploaded WP image --}}
@@ -125,8 +104,8 @@
 
             {{-- Live badge + CTA --}}
             <div class="social-card-foot">
-              @if($using_api)
-                <span class="social-card-api-badge" title="Automatisch bijgewerkt via Instagram API">
+              @if($posts)
+                <span class="social-card-api-badge" title="Nieuwste berichten van {{ $cfg['name'] }}">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="11" height="11"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                   Live
                 </span>

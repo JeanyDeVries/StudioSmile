@@ -10,22 +10,15 @@
   $excerpt    = $attributes->excerpt           ?? '';
   $featId     = $attributes->featureImageId    ?? null;
   $featUrl    = $attributes->featureImageUrl   ?? '';
-  $gallery    = $attributes->galleryImages     ?? [];
 
   // Verder lezen: try new taxonomy slug first, fall back to old parent slug
   $folderSlug = $attributes->relatedFolderSlug ?? $attributes->relatedParentSlug ?? '';
   $relatedEyebrow = $attributes->relatedEyebrow ?? 'Meer lezen';
   $relatedHeading = $attributes->relatedHeading ?? 'Verder <span class="script" style="color: var(--terracotta);">lezen</span>';
 
-  // Content blocks: support new contentBlocks + backwards-compat with old paragraphs
-  $rawBlocks = $attributes->contentBlocks ?? null;
-  if (empty($rawBlocks) && !empty($attributes->paragraphs)) {
-    $rawBlocks = array_map(fn($p) => ['type' => 'paragraph', 'text' => $p['text'] ?? ''], (array)$attributes->paragraphs);
-  }
-  $contentBlocks = (array)($rawBlocks ?? []);
-
-  // Gallery
-  $hasGallery = count(array_filter((array)$gallery, fn($g) => !empty($g['id']) || !empty($g['url']))) > 0;
+  $heroImage = $featId
+    ? wp_get_attachment_image($featId, 'full', false, ['alt' => '', 'fetchpriority' => 'high'])
+    : ($featUrl ? '<img src="' . esc_url($featUrl) . '" alt="" />' : '');
 
   // "Verder lezen" — pages tagged with the given sg_blog_folder taxonomy term
   $relatedPages = [];
@@ -84,102 +77,34 @@
   style="background-color: {{ $bg }}; color: {{ $fg }};"
 >
 
-  {{-- ── Hero ── --}}
+  @include('partials.blog-hero', [
+    'meta'       => implode(' · ', array_filter([$category, $date])),
+    'titleStyle' => \App\sg_typography_style($attributes),
+  ])
+
   <div class="shell">
-    <div class="bp-hero reveal">
-      <a href="{{ $backUrl }}" class="bp-back">{{ $backLabel }}</a>
+    <article class="bp-body">
+      @foreach(\App\sg_article_blocks($attributes) as $block)
+        @switch($block['type'] ?? 'paragraph')
+          @case('quote')
+            <blockquote class="bp-pull reveal" style="{{ \App\sg_typography_style($attributes, 'quote') }}">
+              {!! nl2br(e($block['text'] ?? '')) !!}
+            </blockquote>
+            @break
 
-      <div class="bp-meta eyebrow">
-        @if($category){{ $category }}@endif
-        @if($category && $date) · @endif
-        @if($date){{ $date }}@endif
-      </div>
+          @case('heading')
+            <h2 class="bp-subheading reveal">{{ $block['text'] ?? '' }}</h2>
+            @break
 
-      <h1 class="bp-title h-1" style="{{ \App\sg_typography_style($attributes) }}">{!! $title !!}</h1>
+          @case('photos')
+            @include('partials.blog-photos', ['block' => $block])
+            @break
 
-      @if($excerpt)
-        <p class="bp-excerpt body-lg">{!! $excerpt !!}</p>
-      @endif
-    </div>
-  </div>
-
-  {{-- ── Feature image ── --}}
-  <div class="bp-feature reveal">
-    @if($featId)
-      {!! wp_get_attachment_image($featId, 'full', false, [
-        'style' => 'width:100%; height:100%; object-fit:cover;',
-        'alt'   => strip_tags($title),
-      ]) !!}
-    @elseif($featUrl)
-      <img src="{{ $featUrl }}" alt="{{ strip_tags($title) }}" style="width:100%; height:100%; object-fit:cover;" />
-    @else
-      <div class="ph bp-feature-placeholder">
-        <div class="ph-label">{{ strtolower($category ?: 'foto') }}</div>
-      </div>
-    @endif
-  </div>
-
-  {{-- ── Body — mixed paragraphs, quotes & images ── --}}
-  <div class="shell">
-    <article class="bp-body reveal">
-
-      @php $paraIndex = 0; @endphp
-
-      @foreach($contentBlocks as $block)
-        @php $type = $block['type'] ?? 'paragraph'; @endphp
-
-        @if($type === 'quote')
-          {{-- Pull quote in terracotta script font --}}
-          <blockquote class="bp-pull" style="{{ \App\sg_typography_style($attributes, 'quote') }}">
-            {!! nl2br(e($block['text'] ?? '')) !!}
-          </blockquote>
-
-        @elseif($type === 'image')
-          {{-- Inline image — breaks slightly wider than text column --}}
-          <figure class="bp-inline-img">
-            @php $imgId = $block['imageId'] ?? null; $imgUrl = $block['imageUrl'] ?? ''; @endphp
-            @if($imgId)
-              {!! wp_get_attachment_image($imgId, 'large', false, [
-                'style' => 'width:100%; height:auto; display:block;',
-              ]) !!}
-            @elseif($imgUrl)
-              <img src="{{ $imgUrl }}" style="width:100%; height:auto; display:block;" />
-            @endif
-            @if(!empty($block['caption']))
-              <figcaption class="bp-inline-caption">{{ $block['caption'] }}</figcaption>
-            @endif
-          </figure>
-
-        @else
-          {{-- Regular paragraph, drop-cap on the very first paragraph --}}
-          <p @class(['bp-drop-cap' => $paraIndex === 0])>
-            {!! nl2br(e($block['text'] ?? '')) !!}
-          </p>
-          @php $paraIndex++; @endphp
-        @endif
-
+          @default
+            <div class="bp-text reveal">{!! wpautop(wp_kses_post($block['text'] ?? '')) !!}</div>
+        @endswitch
       @endforeach
-
     </article>
-
-    {{-- ── Gallery (after body) ── --}}
-    @if($hasGallery)
-      <div class="bp-gallery reveal">
-        @foreach($gallery as $img)
-          @if(!empty($img['id']) || !empty($img['url']))
-            <div class="bp-gallery-item">
-              @if(!empty($img['id']))
-                {!! wp_get_attachment_image($img['id'], 'large', false, [
-                  'style' => 'width:100%; height:100%; object-fit:cover;',
-                ]) !!}
-              @else
-                <img src="{{ $img['url'] }}" style="width:100%; height:100%; object-fit:cover;" />
-              @endif
-            </div>
-          @endif
-        @endforeach
-      </div>
-    @endif
 
     {{-- ── Footer back link ── --}}
     <div class="bp-footer reveal">

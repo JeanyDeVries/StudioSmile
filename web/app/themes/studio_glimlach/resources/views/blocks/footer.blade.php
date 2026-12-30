@@ -11,6 +11,9 @@
   /* ── Contact ─────────────────────────────────────────────────── */
   $email        = $attributes->email        ?? 'hallo@studioglimlach.nl';
   $phone        = $attributes->phone        ?? '+31 6 12 34 56 78';
+  $whatsapp     = $attributes->whatsapp     ?? '';
+  // wa.me wants the international number: 06-… → 316…
+  $waNumber     = preg_replace(['/\D/', '/^00/', '/^0/'], ['', '', '31'], $whatsapp);
 
   /* ── Location ────────────────────────────────────────────────── */
   $street       = $attributes->street       ?? '';
@@ -80,6 +83,9 @@
         @endif
         @if($phone)
           <li><a href="tel:{{ preg_replace('/\s+/', '', $phone) }}">{{ $phone }}</a></li>
+        @endif
+        @if($waNumber)
+          <li><a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener noreferrer">WhatsApp {{ $whatsapp }}</a></li>
         @endif
       </ul>
 

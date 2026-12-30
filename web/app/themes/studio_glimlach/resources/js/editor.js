@@ -403,8 +403,8 @@ const ColorsPanel = ({ title = 'Kleuren', colors, initialOpen = true }) => {
   );
 };
 
-// Pick several images at once (or add/remove/reorder them): value = [{ id, url }].
-const GalleryField = ({ label, value = [], onChange, help }) => {
+// Pick several images at once (or add/remove/reorder them): value = [{ id, url, caption? }].
+const GalleryField = ({ label, value = [], onChange, help, captions = false }) => {
   const images = Array.isArray(value) ? value : [];
   const move = (from, to) => {
     if (to < 0 || to >= images.length) return;
@@ -416,19 +416,30 @@ const GalleryField = ({ label, value = [], onChange, help }) => {
   return el(FormField, null,
     el('p', { style: { margin: '0 0 8px 0', fontSize: '12px', fontWeight: '600', textTransform: 'uppercase', color: '#555' } }, `${label} (${images.length})`),
     help && el('p', { style: { fontSize: '12px', color: '#777', margin: '0 0 10px' } }, help),
-    el('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: '10px', marginBottom: '12px' } },
+    el('div', { style: { display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${captions ? 170 : 110}px, 1fr))`, gap: '10px', marginBottom: '12px' } },
       ...images.map((img, i) => el('div', { key: img.id || i, style: { position: 'relative', border: '1px solid #ddd', borderRadius: '4px', overflow: 'hidden', background: '#fff' } },
         el('img', { src: img.url, style: { width: '100%', height: '90px', objectFit: 'cover', display: 'block' } }),
         el('div', { style: { display: 'flex', justifyContent: 'space-between', padding: '4px' } },
           el(Button, { size: 'small', disabled: i === 0, onClick: () => move(i, i - 1), label: 'Naar voren' }, '←'),
           el(Button, { size: 'small', isDestructive: true, onClick: () => onChange(images.filter((_, j) => j !== i)), label: 'Verwijderen' }, '✕'),
           el(Button, { size: 'small', disabled: i === images.length - 1, onClick: () => move(i, i + 1), label: 'Naar achteren' }, '→')
+        ),
+        captions && el('div', { style: { padding: '0 6px' } },
+          el(TextControl, {
+            label: 'Onderschrift',
+            value: img.caption || '',
+            onChange: caption => onChange(images.map((x, j) => j === i ? { ...x, caption } : x)),
+          })
         )
       ))
     ),
     el(MediaUploadCheck, null,
       el(MediaUpload, {
-        onSelect: (media) => onChange((Array.isArray(media) ? media : [media]).map(m => ({ id: m.id, url: m.sizes?.large?.url || m.url }))),
+        onSelect: (media) => onChange((Array.isArray(media) ? media : [media]).map(m => ({
+          ...images.find(img => img.id === m.id),
+          id: m.id,
+          url: m.sizes?.large?.url || m.url,
+        }))),
         allowedTypes: ['image'],
         multiple: true,
         gallery: true,
@@ -1141,7 +1152,7 @@ domReady(() => {
         }),
         el(BlockEditorForm, { title: 'Portfolio overzicht' },
           el('p', { style: { color: '#666', marginBottom: '16px', fontStyle: 'italic' } },
-            "Elke categorie krijgt een boogvormige foto als knop. Klik per foto op de ster (★) om te kiezen welke foto's onder 'Alles' verschijnen. Bezoekers kunnen elke foto groot openen."
+            "Elke categorie krijgt een foto als knop. Klik per foto op de ster (★) om te kiezen welke foto's onder 'Alles' verschijnen. Bezoekers kunnen elke foto groot openen."
           ),
 
           el(FormField, null,
@@ -1158,6 +1169,16 @@ domReady(() => {
                 value: String(attributes.columns ?? 3),
                 options: [{ label: '2', value: '2' }, { label: '3', value: '3' }, { label: '4', value: '4' }],
                 onChange: v => setAttributes({ columns: parseInt(v, 10) }),
+              }),
+              el(SelectControl, {
+                label: 'Vorm categoriefoto’s',
+                value: attributes.categoryShape,
+                options: [
+                  { label: 'Vierkant', value: 'square' },
+                  { label: 'Rechthoek (staand)', value: 'portrait' },
+                  { label: 'Boog', value: 'arch' },
+                ],
+                onChange: v => setAttributes({ categoryShape: v }),
               }),
             ),
             el(TextControl, {
@@ -1806,7 +1827,7 @@ domReady(() => {
         }),
         el(BlockEditorForm, { title: 'Socials Cards' },
           el('p', { style: { color: '#666', marginBottom: '16px', fontStyle: 'italic' } },
-            'Elk sociaal kanaal verschijnt als een eigen kaart met foto\'s, profielinfo en een knop.'
+            'Elk sociaal kanaal verschijnt als een eigen kaart met foto\'s, profielinfo en een knop. Instagram en Facebook tonen vanzelf de nieuwste berichten zodra ze gekoppeld zijn onder Instellingen → Social media. De foto\'s die je hier kiest zijn dan alleen reserve.'
           ),
           el(FormField, null,
             el(TextControl, { label: 'Eyebrow tekst', value: attributes.eyebrow, onChange: v => setAttributes({ eyebrow: v }) }),
@@ -2053,12 +2074,13 @@ domReady(() => {
       };
 
       return el('div', null,
-        el(ColorPanel, {
-          backgroundColor: attributes.backgroundColor,
-          textColor: attributes.textColor,
-          onChangeBackground: v => setAttributes({ backgroundColor: v }),
-          onChangeText: v => setAttributes({ textColor: v }),
-        }),
+        el(ColorsPanel, { colors: [
+          { label: 'Tekst: achtergrond', value: attributes.backgroundColor, onChange: v => setAttributes({ backgroundColor: v }) },
+          { label: 'Tekst: letters', value: attributes.textColor, onChange: v => setAttributes({ textColor: v }) },
+          { label: 'Pointers: achtergrond', value: attributes.pointersBackground, onChange: v => setAttributes({ pointersBackground: v }) },
+          { label: 'Prijs: achtergrond', value: attributes.priceBackground, onChange: v => setAttributes({ priceBackground: v }) },
+          { label: 'Prijs: letters (leeg = zelfde als tekst)', value: attributes.priceText, onChange: v => setAttributes({ priceText: v }) },
+        ] }),
         el(TypographyPanel, {
           fontFamily: attributes.fontFamily,
           fontSize: attributes.fontSize,
@@ -2068,6 +2090,13 @@ domReady(() => {
         el(BlockEditorForm, { title: 'Package Detail Page' },
           el('p', { style: { color: '#666', marginBottom: '16px', fontStyle: 'italic' } }, 'This block renders the full description for one shoot package.'),
 
+          el(GalleryField, {
+            label: 'Foto carrousel bovenaan',
+            help: 'De naam van het pakket komt als titel over de foto\'s te staan.',
+            value: attributes.images.length ? attributes.images : (attributes.imageId ? [{ id: attributes.imageId, url: attributes.imageUrl }] : []),
+            onChange: images => setAttributes({ images, imageId: undefined, imageUrl: undefined }),
+          }),
+
           // ── Main fields
           el(FormField, null,
             el(TextControl, { label: 'Package Name', value: attributes.packageName, onChange: v => setAttributes({ packageName: v }) }),
@@ -2076,9 +2105,6 @@ domReady(() => {
           ),
           el(WysiwygField, { label: 'Description', value: attributes.description, onChange: v => setAttributes({ description: v }), placeholder: 'Beschrijf dit pakket...' }),
           el(WysiwygField, { label: 'Wat is inbegrepen', value: attributes.includes, onChange: v => setAttributes({ includes: v }), placeholder: 'Bijv: \u2022 1,5 uur shoot' }),
-          el(FormField, null,
-            el(ImageSelect, { label: 'Header Image', value: { id: attributes.imageId, url: attributes.imageUrl }, onChange: m => setAttributes({ imageId: m.id, imageUrl: m.url }) })
-          ),
           el(FormField, null,
             el(TextControl, { label: 'Back Link Text (top)', value: attributes.backText, onChange: v => setAttributes({ backText: v }) }),
             el(TextControl, { label: 'Price Label', value: attributes.priceLabel, onChange: v => setAttributes({ priceLabel: v }) }),
@@ -2516,72 +2542,42 @@ domReady(() => {
   // ── Blog Post (Single article page) ──────────────────────────────────────
   registerBlockType('sg/blog-post', {
     title: 'Blog Post — Artikel', icon: 'media-document', category: 'theme',
-    description: 'Volledig configureerbaar blog artikel: hero, feature image, gemixte broodtekst/quotes, gallerij en "Verder lezen".',
+    description: 'Volledig configureerbaar blog artikel: headerfoto met titel, tekst, quotes en foto\'s in elke volgorde en "Verder lezen".',
     attributes: blockAttributes['sg/blog-post'],
     edit: ({ attributes, setAttributes }) => {
 
       // ── Content block helpers ────────────────────────────────────────────
-      const blocks = attributes.contentBlocks || [];
+      // Older articles have single 'image' blocks and a separate closing gallery;
+      // they show up here as movable photo blocks (same rule as sg_article_blocks in PHP).
+      const photosBlock = (images, columns) => ({ type: 'photos', images, columns, ratio: 'original' });
+      const oldGallery = attributes.galleryImages.filter(img => img.id || img.url);
+      const blocks = [
+        ...(attributes.contentBlocks || []).map(b => b.type === 'image'
+          ? photosBlock(b.imageId || b.imageUrl ? [{ id: b.imageId, url: b.imageUrl, caption: b.caption }] : [], 1)
+          : b),
+        ...(oldGallery.length ? [photosBlock(oldGallery, 2)] : []),
+      ];
+      const setBlocks = (next) => setAttributes({ contentBlocks: next, galleryImages: [] });
 
-      const addBlock = (type) => {
-        const defaults = type === 'image'
-          ? { type, imageId: null, imageUrl: '', caption: '' }
-          : { type, text: '' };
-        setAttributes({ contentBlocks: [...blocks, defaults] });
-      };
+      const addBlock = (type) => setBlocks([...blocks, type === 'photos' ? photosBlock([], 2) : { type, text: '' }]);
+      const updateBlock = (i, patch) => setBlocks(blocks.map((b, j) => j === i ? { ...b, ...patch } : b));
 
-      const updateBlockImage = (i, media) => {
-        const b = [...blocks];
-        b[i] = { ...b[i], imageId: media.id, imageUrl: media.url };
-        setAttributes({ contentBlocks: b });
-      };
-      const updateBlockCaption = (i, val) => {
-        const b = [...blocks];
-        b[i] = { ...b[i], caption: val };
-        setAttributes({ contentBlocks: b });
-      };
-
-      const updateBlock = (i, val) => {
-        const b = [...blocks];
-        b[i] = { ...b[i], text: val };
-        setAttributes({ contentBlocks: b });
-      };
-
-      const removeBlock = (i) => {
-        const b = [...blocks];
-        b.splice(i, 1);
-        setAttributes({ contentBlocks: b });
-      };
+      const removeBlock = (i) => setBlocks(blocks.filter((_, j) => j !== i));
 
       const moveBlock = (i, dir) => {
         const b = [...blocks];
         const t = i + dir;
         if (t < 0 || t >= b.length) return;
         [b[i], b[t]] = [b[t], b[i]];
-        setAttributes({ contentBlocks: b });
-      };
-
-      // ── Gallery helpers ──────────────────────────────────────────────────
-      const updateGalleryImg = (i, media) => {
-        const g = [...attributes.galleryImages];
-        g[i] = { id: media.id, url: media.url };
-        setAttributes({ galleryImages: g });
-      };
-      const addGallerySlot = () => {
-        if (attributes.galleryImages.length >= 4) return;
-        setAttributes({ galleryImages: [...attributes.galleryImages, { id: null, url: '' }] });
-      };
-      const removeGalleryImg = (i) => {
-        const g = [...attributes.galleryImages];
-        g.splice(i, 1);
-        setAttributes({ galleryImages: g });
+        setBlocks(b);
       };
 
       // ── Render content block rows ────────────────────────────────────────
       const blockTypeMeta = {
         paragraph: { color: '#e8f4ff', label: '¶ Alinea',     badge: '#0073aa', badgeBg: '#d0eafb' },
         quote:     { color: '#fff8e8', label: '❝ Quote',      badge: '#b87d00', badgeBg: '#fff3cd' },
-        image:     { color: '#f0f8ee', label: '🖼 Afbeelding', badge: '#2d7a44', badgeBg: '#d4edda' },
+        heading:   { color: '#f6f0ff', label: 'Tussenkop',    badge: '#6b3fa0', badgeBg: '#e6d9f7' },
+        photos:    { color: '#f0f8ee', label: '🖼 Foto\'s',    badge: '#2d7a44', badgeBg: '#d4edda' },
       };
 
       const blockEls = blocks.map((block, i) => {
@@ -2609,27 +2605,54 @@ domReady(() => {
         );
 
         let inputEl;
-        if (block.type === 'image') {
+        if (block.type === 'photos') {
           inputEl = el('div', null,
-            el(ImageSelect, {
-              label: 'Kies afbeelding',
-              value: { id: block.imageId, url: block.imageUrl },
-              onChange: m => updateBlockImage(i, m),
+            el(GalleryField, {
+              label: 'Foto\'s',
+              value: block.images,
+              onChange: images => updateBlock(i, { images }),
+              captions: true,
             }),
-            el(TextControl, {
-              label: 'Bijschrift (optioneel)',
-              value: block.caption || '',
-              onChange: v => updateBlockCaption(i, v),
-              placeholder: 'Een korte beschrijving of context...'
-            })
+            Row(
+              el(SelectControl, {
+                label: 'Foto\'s naast elkaar',
+                value: String(block.columns),
+                options: ['1', '2', '3', '4'].map(n => ({ label: n, value: n })),
+                onChange: v => updateBlock(i, { columns: parseInt(v, 10) }),
+              }),
+              el(SelectControl, {
+                label: 'Vorm',
+                value: block.ratio,
+                options: [
+                  { label: 'Origineel (niet bijgesneden)', value: 'original' },
+                  { label: 'Liggend', value: 'landscape' },
+                  { label: 'Staand', value: 'portrait' },
+                  { label: 'Vierkant', value: 'square' },
+                ],
+                onChange: v => updateBlock(i, { ratio: v }),
+              })
+            )
           );
-        } else {
+        } else if (block.type === 'quote') {
           inputEl = el(TextareaControl, {
             value: block.text || '',
-            onChange: v => updateBlock(i, v),
-            rows: block.type === 'quote' ? 2 : 3,
-            placeholder: block.type === 'quote' ? 'Typ een mooie zin die opvalt...' : 'Typ hier de alineatekst...',
-            style: { margin: 0 }
+            onChange: text => updateBlock(i, { text }),
+            rows: 2,
+            placeholder: 'Typ een mooie zin die opvalt...',
+          });
+        } else if (block.type === 'heading') {
+          inputEl = el(TextControl, {
+            value: block.text || '',
+            onChange: text => updateBlock(i, { text }),
+            placeholder: 'Typ een tussenkop...',
+          });
+        } else {
+          inputEl = el(WysiwygField, {
+            label: 'Tekst',
+            // Text from before this field had formatting uses plain line breaks.
+            value: /<\w/.test(block.text) ? block.text : (block.text || '').replace(/\n/g, '<br>'),
+            onChange: text => updateBlock(i, { text }),
+            placeholder: 'Typ hier de alineatekst...',
           });
         }
 
@@ -2638,17 +2661,6 @@ domReady(() => {
           style: { background: meta.color, border: '1px solid #dde', borderRadius: '4px', padding: '10px 12px', marginBottom: '8px' }
         }, headerRow, inputEl);
       });
-
-      const gallerySlots = attributes.galleryImages.map((img, i) =>
-        el('div', { key: i, style: { position: 'relative' } },
-          el(ImageSelect, { label: `Foto ${i + 1}`, value: img, onChange: m => updateGalleryImg(i, m) }),
-          el(Button, {
-            isDestructive: true, variant: 'link',
-            style: { fontSize: '11px', marginTop: '-4px', paddingLeft: 0 },
-            onClick: () => removeGalleryImg(i)
-          }, '✕ Verwijder')
-        )
-      );
 
       return el('div', null,
         el(ColorPanel, {
@@ -2691,7 +2703,7 @@ domReady(() => {
           // ── Feature image
           el(FormField, null,
             el(ImageSelect, {
-              label: 'Feature afbeelding (hero)',
+              label: 'Headerfoto (de titel komt eroverheen)',
               value: { id: attributes.featureImageId, url: attributes.featureImageUrl },
               onChange: m => setAttributes({ featureImageId: m.id, featureImageUrl: m.url }),
             })
@@ -2700,24 +2712,14 @@ domReady(() => {
           // ── Mixed content blocks
           el(FormField, null,
             el('p', { style: { fontWeight: '600', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#555', marginBottom: '4px' } }, 'Artikel inhoud'),
-            el('p', { style: { fontSize: '11px', color: '#999', marginBottom: '12px' } }, 'Mix alinea\'s, quotes en afbeeldingen in elke gewenste volgorde.'),
+            el('p', { style: { fontSize: '11px', color: '#999', marginBottom: '12px' } }, 'Mix alinea\'s, tussenkoppen, quotes en foto\'s in elke gewenste volgorde. Met ↑ en ↓ verplaats je een onderdeel. Selecteer een stuk tekst om het vet of cursief te maken, of om er een link van te maken.'),
             ...blockEls,
             el('div', { style: { display: 'flex', gap: '6px', marginTop: '12px' } },
               el(Button, { isSecondary: true, onClick: () => addBlock('paragraph'), style: { flex: 1 } }, '+ Alinea'),
               el(Button, { isSecondary: true, onClick: () => addBlock('quote'),     style: { flex: 1, borderColor: '#b87d00', color: '#b87d00' } }, '❝ Quote'),
-              el(Button, { isSecondary: true, onClick: () => addBlock('image'),     style: { flex: 1, borderColor: '#2d7a44', color: '#2d7a44' } }, '🖼 Foto')
+              el(Button, { isSecondary: true, onClick: () => addBlock('heading'),   style: { flex: 1, borderColor: '#6b3fa0', color: '#6b3fa0' } }, '+ Tussenkop'),
+              el(Button, { isSecondary: true, onClick: () => addBlock('photos'),    style: { flex: 1, borderColor: '#2d7a44', color: '#2d7a44' } }, '🖼 Foto\'s')
             )
-          ),
-
-          // ── Gallery
-          el(FormField, null,
-            el('p', { style: { fontWeight: '600', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#555', marginBottom: '4px' } }, "Foto gallerij (max. 4)"),
-            el('p', { style: { fontSize: '11px', color: '#999', marginBottom: '12px' } }, 'Verschijnt na de inhoud. Eerste foto breed (16:9), rest portret (4:5).'),
-            attributes.galleryImages.length > 0
-              ? el('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '12px' } }, ...gallerySlots)
-              : el('p', { style: { color: '#999', fontSize: '12px', margin: '0 0 12px' } }, "Nog geen foto's."),
-            attributes.galleryImages.length < 4 &&
-              el(Button, { isSecondary: true, onClick: addGallerySlot }, '+ Foto toevoegen')
           ),
 
           // ── Verder lezen

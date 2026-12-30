@@ -98,6 +98,7 @@ function sg_footer_schema(): array
         'Contactgegevens' => [
             'email'   => ['type' => 'text', 'label' => 'E-mailadres'],
             'phone'   => ['type' => 'text', 'label' => 'Telefoonnummer'],
+            'whatsapp' => ['type' => 'text', 'label' => 'WhatsApp-nummer', 'help' => 'Opent een WhatsApp-gesprek. Leeg = geen WhatsApp-link.'],
             'street'  => ['type' => 'text', 'label' => 'Straat en huisnummer', 'help' => 'Leeg laten als je geen adres wilt tonen.'],
             'zip'     => ['type' => 'text', 'label' => 'Postcode'],
             'city'    => ['type' => 'text', 'label' => 'Plaats'],
@@ -120,7 +121,7 @@ function sg_footer_schema(): array
             'socials' => ['type' => 'repeater', 'label' => 'Accounts', 'add' => 'Account toevoegen', 'fields' => [
                 'platform' => ['type' => 'select', 'label' => 'Platform', 'options' => $platforms],
                 'label'    => ['type' => 'text', 'label' => 'Naam'],
-                'handle'   => ['type' => 'text', 'label' => 'Gebruikersnaam', 'placeholder' => '@studioglimlach'],
+                'handle'   => ['type' => 'text', 'label' => 'Gebruikersnaam', 'placeholder' => '@fotostudiosmile'],
                 'url'      => ['type' => 'url', 'label' => 'URL'],
             ]],
         ],
