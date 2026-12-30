@@ -2550,11 +2550,12 @@ domReady(() => {
       // Older articles have single 'image' blocks and a separate closing gallery;
       // they show up here as movable photo blocks (same rule as sg_article_blocks in PHP).
       const photosBlock = (images, columns) => ({ type: 'photos', images, columns, ratio: 'original' });
+      const oldGallery = attributes.galleryImages.filter(img => img.id || img.url);
       const blocks = [
         ...(attributes.contentBlocks || []).map(b => b.type === 'image'
           ? photosBlock(b.imageId || b.imageUrl ? [{ id: b.imageId, url: b.imageUrl, caption: b.caption }] : [], 1)
           : b),
-        ...(attributes.galleryImages.length ? [photosBlock(attributes.galleryImages, 2)] : []),
+        ...(oldGallery.length ? [photosBlock(oldGallery, 2)] : []),
       ];
       const setBlocks = (next) => setAttributes({ contentBlocks: next, galleryImages: [] });
 
@@ -2649,7 +2650,7 @@ domReady(() => {
           inputEl = el(WysiwygField, {
             label: 'Tekst',
             // Text from before this field had formatting uses plain line breaks.
-            value: (block.text || '').replace(/\n/g, '<br>'),
+            value: /<\w/.test(block.text) ? block.text : (block.text || '').replace(/\n/g, '<br>'),
             onChange: text => updateBlock(i, { text }),
             placeholder: 'Typ hier de alineatekst...',
           });

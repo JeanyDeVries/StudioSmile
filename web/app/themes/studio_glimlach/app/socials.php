@@ -25,7 +25,7 @@ const SG_SOCIAL_CACHE_TTL = 5 * MINUTE_IN_SECONDS;
 /** @return array|\WP_Error Decoded response. */
 function sg_social_request(string $url, array $params)
 {
-    $response = wp_remote_get($url . '?' . http_build_query($params), ['timeout' => 5]);
+    $response = wp_remote_get($url . '?' . http_build_query($params), ['timeout' => 3]);
     if (is_wp_error($response)) {
         return $response;
     }
@@ -51,16 +51,21 @@ function sg_social_posts(string $platform, int $limit): array
 
     $posts = get_transient("sg_{$platform}_posts");
     if ($posts === false) {
-        $posts = sg_fetch_social_posts($platform);
-        if (is_wp_error($posts)) {
-            // Keep showing the last posts that did load while Meta is unreachable.
-            update_option("sg_{$platform}_error", $posts->get_error_message(), false);
-            $posts = (array) get_option("sg_{$platform}_last_posts", []);
-        } else {
-            delete_option("sg_{$platform}_error");
-            update_option("sg_{$platform}_last_posts", $posts, false);
-        }
+        // Cache the previous posts first: other visitors get those instead of
+        // waiting for Meta too, and they stay visible when Meta is unreachable.
+        // Kept for a day at most, because Meta's image links expire.
+        $posts = get_transient("sg_{$platform}_last_posts") ?: [];
         set_transient("sg_{$platform}_posts", $posts, SG_SOCIAL_CACHE_TTL);
+
+        $fetched = sg_fetch_social_posts($platform);
+        if (is_wp_error($fetched)) {
+            update_option("sg_{$platform}_error", $fetched->get_error_message(), false);
+        } else {
+            $posts = $fetched;
+            delete_option("sg_{$platform}_error");
+            set_transient("sg_{$platform}_last_posts", $posts, DAY_IN_SECONDS);
+            set_transient("sg_{$platform}_posts", $posts, SG_SOCIAL_CACHE_TTL);
+        }
     }
 
     return array_slice($posts, 0, $limit);
@@ -96,9 +101,9 @@ function sg_fetch_social_posts(string $platform)
             continue;
         }
         $posts[] = [
-            'url'   => $item['permalink'] ?? $item['permalink_url'] ?? '',
-            'image' => $image,
-            'alt'   => wp_trim_words($item['caption'] ?? $item['message'] ?? '', 15) ?: 'Bericht op ' . SG_SOCIAL_LABELS[$platform],
+            'url'   => esc_url_raw($item['permalink'] ?? $item['permalink_url'] ?? '', ['https']),
+            'image' => esc_url_raw($image, ['http', 'https']),
+            'alt'   => wp_trim_words($item['caption'] ?? $item['message'] ?? '', 15, '…') ?: 'Bericht op ' . SG_SOCIAL_LABELS[$platform],
         ];
     }
 
@@ -126,11 +131,12 @@ function sg_refresh_instagram_token(): void
 
 function sg_disconnect_social(string $platform): void
 {
-    foreach (['access_token', 'account', 'error', 'last_posts'] as $key) {
+    foreach (['access_token', 'account', 'error'] as $key) {
         delete_option("sg_{$platform}_{$key}");
     }
     delete_option($platform === 'instagram' ? 'sg_instagram_token_expiry' : 'sg_facebook_page_id');
     delete_transient("sg_{$platform}_posts");
+    delete_transient("sg_{$platform}_last_posts");
 }
 
 /** Checks the token with Meta before storing it. @return true|\WP_Error */
@@ -149,7 +155,8 @@ function sg_connect_social(string $platform, string $token)
     update_option("sg_{$platform}_access_token", $token, false);
     update_option("sg_{$platform}_account", $account['username'] ?? $account['name'] ?? '', false);
     if ($platform === 'instagram') {
-        update_option('sg_instagram_token_expiry', time() + 60 * DAY_IN_SECONDS, false);
+        // The token's real age is unknown, so renew it after a day (Meta's minimum).
+        update_option('sg_instagram_token_expiry', time() + 15 * DAY_IN_SECONDS, false);
     } else {
         update_option('sg_facebook_page_id', $account['id'], false);
     }

@@ -44,6 +44,7 @@ add_action('admin_action_sg_duplicate', function () {
         'post_title'     => $post->post_title . ' (kopie)',
         'post_content'   => $post->post_content,
         'post_excerpt'   => $post->post_excerpt,
+        'post_password'  => $post->post_password,
         'post_parent'    => $post->post_parent,
         'menu_order'     => $post->menu_order,
         'comment_status' => $post->comment_status,

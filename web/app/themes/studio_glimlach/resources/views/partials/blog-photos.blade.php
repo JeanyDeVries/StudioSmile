@@ -12,7 +12,7 @@
         @foreach($row as $img)
           <figure class="bp-photo" style="--ratio: {{ \App\sg_photo_ratio($img, $ratio) }};">
             @if(!empty($img['id']))
-              {!! wp_get_attachment_image((int) $img['id'], $columns === 1 ? 'full' : 'large', false, ['loading' => 'lazy']) !!}
+              {!! wp_get_attachment_image((int) $img['id'], 'large', false, ['loading' => 'lazy']) !!}
             @else
               <img src="{{ $img['url'] }}" alt="" loading="lazy" />
             @endif
