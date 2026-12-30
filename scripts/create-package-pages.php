@@ -1,6 +1,8 @@
 <?php
 /**
- * Creates the 4 shoot package detail pages with the sg/package-detail block.
+ * Creates the shoot pages (sg/package-detail block) and the "Mijn studio" page.
+ * Existing pages are left alone, except that block settings an older version of
+ * this script saved without backslashes ("u003cp" instead of "\u003cp") are repaired.
  * Run with: php wp-cli.phar eval-file scripts/create-package-pages.php
  */
 
@@ -65,47 +67,116 @@ $pages = [
       'includes'        => '<ul><li>Shoot in onze studio</li><li>30 minuten</li><li>6 professioneel bewerkte foto\'s</li><li>Online privégalerij met downloadrecht (2 weken)</li></ul>',
     ],
   ],
+  [
+    'title'  => 'Zwangerschap',
+    'slug'   => 'zwangerschap',
+    'status' => 'draft',
+    'attrs'  => [
+      'packageName'   => 'Zwangerschap',
+      'subtitle'      => 'Het mooist tussen 30 en 34 weken',
+      'price'         => '',
+      'ctaText'       => 'Plan de zwangerschapsshoot',
+      'description'   => '<p>Je buik groeit, je kindje beweegt en straks is alles anders. Met een zwangerschapsshoot leg ik deze bijzondere tijd voor je vast.</p><p>Het mooiste moment is meestal tussen de 30 en 34 weken. Je buik is dan mooi rond en duidelijk zichtbaar, terwijl je je vaak nog fit genoeg voelt om staand of lekker zittend op de foto te gaan.</p><p>We kunnen de natuur in, of kiezen voor een rustige shoot in mijn zolderstudio.</p>',
+      'asideFeatures' => ['Buiten of in de studio', 'Rustig tempo', 'Ongedwongen sfeer', 'Aangepast aan jouw wensen'],
+    ],
+  ],
+  [
+    'title'  => 'Cakesmash',
+    'slug'   => 'cakesmash',
+    'status' => 'draft',
+    'attrs'  => [
+      'packageName'   => 'Cakesmash',
+      'subtitle'      => '1 of 2 jaar',
+      'price'         => '€ 250',
+      'ctaText'       => 'Plan de cakesmash',
+      'description'   => '<p>Een eerste of tweede verjaardag vier je met taart. Heel veel taart!</p><p>We beginnen met een paar rustige portretjes zonder taart. Daarna mag er lekker gekliederd en geproefd worden. Als afsluiter gaat je kindje splashen in bad: weer schoon, en ook dat levert fantastische foto\'s op.</p><p>De shoot is in mijn zolderstudio. Voor € 50 extra kom ik naar jullie toe.</p>',
+      'includes'      => '<ul><li>Studio (of thuis voor + € 50)</li><li>1 uur</li><li>Met taart (van mycakesart)</li><li>Met splash</li><li>8 bewerkte foto\'s</li><li>Keuze uit online galerij</li><li>Extra foto\'s bij te bestellen</li></ul>',
+      'asideFeatures' => ['Inclusief taart', 'Splash als afsluiter', 'Alles op het tempo van je kindje', 'Echte momenten'],
+    ],
+  ],
+  [
+    'title'  => 'Portretten',
+    'slug'   => 'portretten',
+    'status' => 'draft',
+    'attrs'  => [
+      'packageName'   => 'Portretten',
+      'subtitle'      => 'Alle leeftijden',
+      'price'         => '€ 120',
+      'ctaText'       => 'Plan de portretshoot',
+      'description'   => '<p>Een tijdloos portret van je kind, precies zoals het nu is: die blik, die lach, dat ene gekke snoetje.</p><p>Ik neem rustig de tijd. Er hoeft niets geposeerd of geforceerd te worden, want de mooiste foto\'s ontstaan als je kind lekker zichzelf is.</p><p>De shoot is in mijn zolderstudio. Voor € 50 extra kom ik met mijn mobiele studio naar jullie toe.</p>',
+      'includes'      => '<ul><li>Studio (of thuis voor + € 50)</li><li>45 minuten</li><li>5 bewerkte foto\'s</li><li>Keuze uit online galerij</li><li>Extra foto\'s bij te bestellen</li></ul>',
+      'asideFeatures' => ['Licht en tijdloos', 'Rustig tempo', 'Ongedwongen sfeer', 'Zelf kiezen in online galerij'],
+    ],
+  ],
+  [
+    'title'  => 'Mijn studio',
+    'slug'   => 'mijn-studio',
+    'status' => 'draft',
+    'blocks' => [
+      'sg/hero-carousel'  => [
+        'heading'     => 'Mijn studio',
+        'overlay'     => 30,
+        'button1Text' => '',
+        'button2Text' => '',
+      ],
+      'sg/intro'          => [
+        'anchorId'      => 'studio',
+        'title'         => 'Een kijkje achter de schermen',
+        'subtitle'      => 'Welkom in mijn zolderstudio',
+        'body'          => '<p>In mijn knusse zolderstudio maak ik de meeste newborn-, sitter-, cakesmash- en portretfoto\'s. Met een witte opstelling, kubussen en zachte, neutrale tinten, zodat alle aandacht naar je kindje gaat.</p><p>Liever in je eigen, vertrouwde omgeving? Dan neem ik mijn mobiele studio mee naar jullie woonkamer.</p>',
+        'imageShape'    => 'soft',
+        'buttonText'    => 'Plan je shoot',
+        'buttonAction'  => 'booking',
+      ],
+      'sg/portfolio-full' => [
+        'eyebrow' => 'Mijn studio',
+        'heading' => 'Client closet',
+        'intro'   => 'Je hoeft niets nieuws te kopen voor je shoot. Kies iets moois uit mijn kledingkast. Klik op een foto om hem groot te bekijken.',
+        'shoots'  => [
+          ['name' => 'Zwangerschap', 'images' => []],
+          ['name' => 'Newborn', 'images' => []],
+          ['name' => 'Baby & kind', 'images' => []],
+        ],
+      ],
+    ],
+  ],
 ];
 
-// Get the nav block content from the Home page so we reuse it
-$home = get_page_by_path('home');
-$nav_block = '';
-if ($home) {
-  foreach (parse_blocks($home->post_content) as $b) {
-    if ($b['blockName'] === 'sg/navigation') {
-      $nav_block = serialize_block($b);
-      break;
-    }
-  }
-}
-
+/**
+ * wp_insert_post() and wp_update_post() strip one level of backslashes, so
+ * serialized blocks must go through wp_slash() first.
+ */
 foreach ($pages as $page) {
-  // Check if page already exists
   $existing = get_page_by_path($page['slug']);
   if ($existing) {
-    WP_CLI::log("⚠  Page '{$page['title']}' already exists (ID {$existing->ID}), skipping.");
+    $repaired = preg_replace('/(?<!\\\\)u(003c|003e|0026|0022|002d)/', '\\\\u$1', $existing->post_content);
+    if ($repaired !== $existing->post_content) {
+      wp_update_post(wp_slash(['ID' => $existing->ID, 'post_content' => $repaired]));
+      WP_CLI::success("Repaired '{$page['title']}' (ID {$existing->ID}).");
+    } else {
+      WP_CLI::log("Page '{$page['title']}' already exists (ID {$existing->ID}), skipping.");
+    }
     continue;
   }
 
-  $detail_block = [
-    'blockName'    => 'sg/package-detail',
-    'attrs'        => $page['attrs'],
-    'innerBlocks'  => [],
-    'innerHTML'    => '',
-    'innerContent' => [],
-  ];
-
   $content = '';
-  if ($nav_block) $content .= $nav_block . "\n";
-  $content .= serialize_block($detail_block);
+  foreach ($page['blocks'] ?? ['sg/package-detail' => $page['attrs']] as $name => $attrs) {
+    $content .= serialize_block([
+      'blockName'    => $name,
+      'attrs'        => $attrs,
+      'innerBlocks'  => [],
+      'innerHTML'    => '',
+      'innerContent' => [],
+    ]) . "\n\n";
+  }
 
-  $post_id = wp_insert_post([
+  $post_id = wp_insert_post(wp_slash([
     'post_title'   => $page['title'],
     'post_name'    => $page['slug'],
-    'post_status'  => 'publish',
+    'post_status'  => $page['status'] ?? 'publish',
     'post_type'    => 'page',
-    'post_content' => $content,
-  ]);
+    'post_content' => trim($content),
+  ]), true);
 
   if (is_wp_error($post_id)) {
     WP_CLI::error("Failed to create '{$page['title']}': " . $post_id->get_error_message());
