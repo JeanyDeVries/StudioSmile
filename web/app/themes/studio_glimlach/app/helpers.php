@@ -195,3 +195,36 @@ function sg_blog_posts(string $folderSlug = 'blogposts', int $limit = -1, array 
         ];
     }, $pages);
 }
+
+/**
+ * The article's content as one list of blocks. Articles from before the
+ * "Foto's" block stored single photos as 'image' and the closing gallery in
+ * a separate attribute; both are returned as 'photos' blocks.
+ */
+function sg_article_blocks(object $attributes): array
+{
+    $photos = fn (array $images, int $columns) => ['type' => 'photos', 'images' => $images, 'columns' => $columns, 'ratio' => 'original'];
+
+    $blocks = array_map(fn (array $block) => ($block['type'] ?? '') === 'image'
+        ? $photos([['id' => $block['imageId'] ?? null, 'url' => $block['imageUrl'] ?? '', 'caption' => $block['caption'] ?? '']], 1)
+        : $block, (array) ($attributes->contentBlocks ?? []));
+
+    if (!empty($attributes->galleryImages)) {
+        $blocks[] = $photos((array) $attributes->galleryImages, 2);
+    }
+
+    return $blocks;
+}
+
+/** Width divided by height of a photo in an article, as displayed. */
+function sg_photo_ratio(array $image, string $ratio): float
+{
+    $fixed = ['landscape' => 3 / 2, 'portrait' => 4 / 5, 'square' => 1];
+    if (isset($fixed[$ratio])) {
+        return $fixed[$ratio];
+    }
+
+    $src = !empty($image['id']) ? wp_get_attachment_image_src((int) $image['id'], 'large') : false;
+
+    return $src && $src[2] ? round($src[1] / $src[2], 4) : 3 / 2;
+}

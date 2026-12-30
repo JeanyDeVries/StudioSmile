@@ -1,5 +1,5 @@
 @php
-  // Studio Smile gallery: arched category "cards" as the filter, one
+  // Studio Smile gallery: category "cards" as the filter, one
   // natural-ratio masonry (CSS columns, so portrait and landscape photos
   // interlock without gaps or cropping) and a click-to-enlarge lightbox
   // (see app.js: [data-lb-group] / [data-lb-src]).
@@ -16,6 +16,7 @@
   $ctaText    = $a->ctaText ?? '';
   $ctaButton  = trim((string) ($a->ctaButtonText ?? ''));
   $leaves     = ($a->showLeaves ?? true) !== false;
+  $catShape   = in_array($a->categoryShape ?? '', ['portrait', 'arch'], true) ? $a->categoryShape : 'square';
   $cols       = max(2, min(4, (int) ($a->columns ?? 3)));
   $tones      = ['clay', 'sage', 'stone', 'sand'];
 
@@ -82,9 +83,9 @@
     </header>
 
     @if($hasCats)
-      <nav class="smg-cats reveal" aria-label="Kies een categorie" data-smg-filters>
+      <nav class="smg-cats smg-cats--{{ $catShape }} reveal" aria-label="Kies een categorie" data-smg-filters>
         <button type="button" class="smg-cat is-active" data-filter="all" aria-pressed="true">
-          <span class="smg-cat-arch smg-cat-arch--all" aria-hidden="true">
+          <span class="smg-cat-photo smg-cat-photo--all" aria-hidden="true">
             @foreach(array_slice($cats, 0, 4) as $c)
               <span class="smg-cat-mini">{!! $c['cover'] ? $thumb($c['cover'], 'thumbnail', 'smg-cat-img') : '' !!}</span>
             @endforeach
@@ -93,7 +94,7 @@
         </button>
         @foreach($cats as $c)
           <button type="button" class="smg-cat" data-filter="{{ $c['slug'] }}" aria-pressed="false">
-            <span class="smg-cat-arch" aria-hidden="true" style="background: var(--{{ $c['tone'] }});">
+            <span class="smg-cat-photo" aria-hidden="true" style="background: var(--{{ $c['tone'] }});">
               {!! $c['cover'] ? $thumb($c['cover'], 'medium', 'smg-cat-img') : '' !!}
             </span>
             <span class="smg-cat-name">{{ $c['name'] }}</span>

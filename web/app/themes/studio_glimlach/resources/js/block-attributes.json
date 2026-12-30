@@ -290,6 +290,10 @@
     "ctaButtonText": {
       "type": "string",
       "default": "Plan je shoot"
+    },
+    "categoryShape": {
+      "type": "string",
+      "default": "square"
     }
   },
   "sg/portfolio-stack": {
@@ -930,6 +934,22 @@
     "fontSize": {
       "type": "number",
       "default": 0
+    },
+    "images": {
+      "type": "array",
+      "default": []
+    },
+    "pointersBackground": {
+      "type": "string",
+      "default": "#C9CBB3"
+    },
+    "priceBackground": {
+      "type": "string",
+      "default": "#ECE5D3"
+    },
+    "priceText": {
+      "type": "string",
+      "default": ""
     }
   },
   "sg/blog-archive": {
@@ -993,7 +1013,7 @@
     },
     "scriptName": {
       "type": "string",
-      "default": "Glimlach"
+      "default": "Smile"
     },
     "tagline": {
       "type": "string",
@@ -1001,11 +1021,11 @@
     },
     "email": {
       "type": "string",
-      "default": "hallo@studioglimlach.nl"
+      "default": "fotostudiosmile@outlook.com"
     },
     "phone": {
       "type": "string",
-      "default": "+31 6 12 34 56 78"
+      "default": "+31 6 31787154"
     },
     "street": {
       "type": "string",
@@ -1072,7 +1092,7 @@
         },
         {
           "label": "Contact",
-          "url": "mailto:hallo@studioglimlach.nl",
+          "url": "mailto:fotostudiosmile@outlook.com",
           "newTab": false
         }
       ]
@@ -1083,14 +1103,14 @@
         {
           "platform": "instagram",
           "label": "Instagram",
-          "handle": "@studio.glimlach",
-          "url": "https://www.instagram.com/studio.glimlach"
+          "handle": "@fotostudiosmile",
+          "url": "https://www.instagram.com/fotostudiosmile/?hl=nl"
         },
         {
-          "platform": "tiktok",
-          "label": "TikTok",
-          "handle": "@studioglimlach",
-          "url": "https://www.tiktok.com/@studioglimlach"
+          "platform": "facebook",
+          "label": "Facebook",
+          "handle": "Studio Smile",
+          "url": "https://www.facebook.com/profile.php?id=61596913102718"
         }
       ]
     },
@@ -1101,6 +1121,10 @@
     "fontSize": {
       "type": "number",
       "default": 0
+    },
+    "whatsapp": {
+      "type": "string",
+      "default": "06-31787154"
     }
   },
   "sg/blog-post": {

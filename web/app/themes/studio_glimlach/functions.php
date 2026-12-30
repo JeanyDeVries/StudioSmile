@@ -50,7 +50,7 @@ Application::configure()
 |
 */
 
-collect(['setup', 'filters', 'helpers', 'fonts', 'site-chrome', 'seo', 'blocks', 'contact', 'settings'])
+collect(['setup', 'filters', 'helpers', 'fonts', 'site-chrome', 'seo', 'blocks', 'contact', 'settings', 'socials', 'duplicate'])
     ->each(function ($file) {
         if (! locate_template($file = "app/{$file}.php", true, true)) {
             wp_die(

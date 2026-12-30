@@ -16,28 +16,13 @@
       style="background-color: var(--sand); color: var(--ink);"
     >
 
-      {{-- ── Hero ── --}}
-      <div class="shell">
-        <div class="bp-hero reveal">
-          <a href="{{ $backUrl }}" class="bp-back">← Terug naar blog</a>
-          <div class="bp-meta eyebrow">{{ $category }} · {{ get_the_date() }}</div>
-          <h1 class="bp-title h-1">{{ \App\sg_plain(get_the_title()) }}</h1>
-          @if(has_excerpt())
-            <p class="bp-excerpt body-lg">{{ \App\sg_plain(get_the_excerpt()) }}</p>
-          @endif
-        </div>
-      </div>
-
-      {{-- ── Feature image ── --}}
-      <div class="bp-feature reveal">
-        @if(has_post_thumbnail())
-          {!! get_the_post_thumbnail(get_the_ID(), 'full', ['style' => 'width:100%; height:100%; object-fit:cover;']) !!}
-        @else
-          <div class="bp-feature-placeholder ph">
-            <div class="ph-label">{{ strtolower($category) }}</div>
-          </div>
-        @endif
-      </div>
+      @include('partials.blog-hero', [
+        'heroImage' => get_the_post_thumbnail(get_the_ID(), 'full', ['alt' => '']),
+        'backLabel' => '← Terug naar blog',
+        'title'     => e(\App\sg_plain(get_the_title())),
+        'meta'      => $category . ' · ' . get_the_date(),
+        'excerpt'   => has_excerpt() ? e(\App\sg_plain(get_the_excerpt())) : '',
+      ])
 
       {{-- ── Body ── --}}
       <div class="shell">

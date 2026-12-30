@@ -46,6 +46,10 @@
       <h2 class="intro-title {{ $animate ? 'reveal reveal-title' : '' }}" style="--rot: {{ $rotation }}deg; {{ \App\sg_typography_style($a) }} {{ !empty($a->titleColor) ? 'color:' . $a->titleColor . ';' : '' }}">{!! $a->title !!}</h2>
     @endif
 
+    @if(!empty($a->subtitle))
+      <p class="intro-subtitle {{ $animate ? 'reveal' : '' }}" style="{{ \App\sg_typography_style($a, 'subtitle') }}">{!! nl2br(e($a->subtitle)) !!}</p>
+    @endif
+
     <div class="intro-grid">
       @if($hasImg)
         <div class="intro-media intro-media--{{ $shape }} {{ $hasImg2 ? 'intro-media--duo' : '' }} {{ $photoIn }}">
@@ -60,16 +64,8 @@
       @endif
 
       <div class="intro-copy {{ $textIn }}">
-        @if(!empty($a->subtitle))
-          <p class="intro-subtitle" style="{{ \App\sg_typography_style($a, 'subtitle') }}">{!! nl2br(e($a->subtitle)) !!}</p>
-        @endif
-
         @if(!empty($a->body))
           <div class="intro-body" style="{{ \App\sg_typography_style($a, 'body') }}">{!! wp_kses_post($a->body) !!}</div>
-        @endif
-
-        @if(!empty($a->quote))
-          <blockquote class="intro-quote" style="{{ \App\sg_typography_style($a, 'quote') }}">{{ $a->quote }}</blockquote>
         @endif
 
         @if(!empty($a->signature) || $btnText !== '')
@@ -88,5 +84,9 @@
         @endif
       </div>
     </div>
+
+    @if(!empty($a->quote))
+      <blockquote class="intro-quote {{ $animate ? 'reveal' : '' }}" style="{{ \App\sg_typography_style($a, 'quote') }}">{{ $a->quote }}</blockquote>
+    @endif
   </div>
 </section>

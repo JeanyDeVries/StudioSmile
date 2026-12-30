@@ -118,6 +118,7 @@ function sg_seo_image_id(): int
             (int) get_post_thumbnail_id($id),
             (int) (sg_find_block($id, 'sg/opening')['attrs']['imageId'] ?? 0),
             (int) (sg_find_block($id, 'sg/blog-post')['attrs']['featureImageId'] ?? 0),
+            (int) (sg_find_block($id, 'sg/package-detail')['attrs']['images'][0]['id'] ?? 0),
             (int) (sg_find_block($id, 'sg/package-detail')['attrs']['imageId'] ?? 0),
         ];
         foreach ($candidates as $img) {
